@@ -30,7 +30,7 @@
 <script>
   // PERFORMANCE PROFILE, decided before the first paint so the CSS and every script agree.
   //   perf-full  every effect on        perf-lite  decorative motion off (weak devices)
-  //   data-saver video waits for a tap  slow-net   section videos load only when on screen
+  //   data-saver videos wait for a tap slow-net   section videos load only when on screen
   // Weak devices that look fine up front are caught later by the live frame-rate check.
   // Add ?perf=full or ?perf=lite to the address to force a tier while testing.
   (function () {
@@ -3860,8 +3860,10 @@
     }
 
     /* ---------- Hardware preview monitor ---------- */
-    // The YouTube embed (about 1 MB of player before any video) only loads when the monitor is close to the
-    // screen. In lite and data-saver modes it waits behind a play button showing the video's own poster.
+    // The LED reel starts loading as soon as the hero video has a head start (it can play, fails, or 2.5 s pass),
+    // wherever the visitor is on the page, so it is already running when they reach it. Muted autoplay. While the
+    // monitor is off screen the player is paused (YouTube's postMessage commands), so it never costs anything
+    // during the hero. Only data saver keeps it behind a play button showing the video's own poster.
     const hwMonitor = document.querySelector('.hardware-monitor');
     const hwFrame = document.getElementById('hardware-youtube-player');
     const hwCover = hwMonitor && hwMonitor.querySelector('.hardware-youtube');
@@ -3871,6 +3873,14 @@
     const hwAmbientEl = hwMonitor && hwMonitor.querySelector('.monitor-ambient');
     const hwGlow = hwAmbientEl && hwAmbientEl.getContext ? createGlow(hwAmbientEl) : null;
     let hwLoaded = false;
+    let hwOnScreen = false;
+    let hwControllable = false;
+
+    function hwCommand(func) {
+      if (!hwControllable || !hwFrame || !hwFrame.contentWindow) return;
+      try { hwFrame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*'); } catch (error) {}
+    }
+    const hwSync = () => hwCommand(hwOnScreen && !document.hidden ? 'playVideo' : 'pauseVideo');
 
     function loadHardwareEmbed() {
       if (hwLoaded || !hwFrame || !hwCover) return;
@@ -3881,6 +3891,7 @@
         if (/^https?:$/.test(window.location.protocol) && window.location.origin !== 'null') {
           url.searchParams.set('enablejsapi', '1');
           url.searchParams.set('origin', window.location.origin);
+          hwControllable = true;
         }
         src = url.toString();
       } catch (error) {}
@@ -3894,20 +3905,32 @@
         if (!hwFrame.getAttribute('src')) return;
         setTally(hwMonitor.querySelector('.monitor-tally'), !isFilePreview);
         setStatus(hwStatus, isFilePreview ? 'none' : 'locked');
+        // The player only takes commands once it is ready, so the current play/pause state is sent a few times.
+        [300, 900, 1800, 3500, 6000].forEach(ms => window.setTimeout(hwSync, ms));
       });
-      const holdBehindButton = () => {
-        if (hwLoaded || !hwPlay) return;
-        hwPlay.hidden = false;
-        setStatus(hwStatus, dataSaver ? 'saver' : 'standby');
-      };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+          hwOnScreen = entries[entries.length - 1].isIntersecting;
+          hwSync();
+        }).observe(hwMonitor);
+      } else {
+        hwOnScreen = true;
+      }
+      document.addEventListener('visibilitychange', hwSync);
       if (hwPlay) hwPlay.addEventListener('click', loadHardwareEmbed);
-      if (dataSaver || lite) holdBehindButton();
-      else if ('IntersectionObserver' in window) {
-        const near = new IntersectionObserver(entries => {
-          if (entries.some(e => e.isIntersecting) && !lite) { loadHardwareEmbed(); near.disconnect(); }
-        }, { rootMargin: '300px 0px' });
-        near.observe(hwMonitor);
-        onLite.push(() => { if (!hwLoaded) { near.disconnect(); holdBehindButton(); } });
+      if (dataSaver) {
+        if (hwPlay) { hwPlay.hidden = false; setStatus(hwStatus, 'saver'); }
+      } else {
+        let started = false;
+        const start = () => { if (!started) { started = true; loadHardwareEmbed(); } };
+        if (!video || video.hidden || !video.getAttribute('src') || video.readyState >= 3) {
+          if (document.readyState === 'complete') window.setTimeout(start, 300);
+          else window.addEventListener('load', () => window.setTimeout(start, 300), { once: true });
+        } else {
+          video.addEventListener('canplay', start, { once: true });
+          video.addEventListener('error', start, { once: true });
+        }
+        window.setTimeout(start, 2500);
       }
     }
     if (hwPoster && hwGlow) {
