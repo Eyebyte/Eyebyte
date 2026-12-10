@@ -2523,41 +2523,6 @@
     .cap { min-height:300px; }
   }
 </style>
-<style id="eyebyte-since-band">
-  /* 02 / Since 1995: a short broadcast-timeline band. 1995 sits on the left edge, the program clip (rust) runs to the
-     playhead parked on LIVE, and the empty track after it stays on preview (cobalt) for what's next. */
-  .section.since-band { padding-block:clamp(48px,5vw,76px); border-top:1px solid rgba(164,171,185,.12); border-bottom:1px solid rgba(164,171,185,.12); background:linear-gradient(105deg,rgba(15,17,24,.96),rgba(9,12,18,.98) 62%); overflow:hidden; }
-  .since-inner { position:relative; z-index:1; }
-  .since-meta { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 16px; }
-  .since-clock { color:#757C8A; font:10px 'DM Mono',monospace; letter-spacing:.13em; text-transform:uppercase; white-space:nowrap; }
-  .since-clock i { color:#C75C2B; font-style:normal; margin:0 4px; }
-  .since-clock [data-timecode] { color:#A4ABB9; font-variant-numeric:tabular-nums; }
-  .since-title { margin:clamp(14px,1.6vw,22px) 0 0; font:700 clamp(50px,8.4vw,132px)/.9 'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:-.03em; color:#EBEDF1; }
-  .since-title em { font-style:normal; color:#C75C2B; }
-  .since-beat { display:inline-block; white-space:nowrap; }
-  .since-count { font-variant-numeric:tabular-nums; }
-  .since-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
-  .since-timeline { --p:1; position:relative; height:80px; margin-top:clamp(40px,3.6vw,52px); }
-  .since-ruler { position:absolute; left:0; right:0; top:0; height:12px; border-bottom:1px solid rgba(164,171,185,.22);
-    background:linear-gradient(90deg,rgba(164,171,185,.5) 0 1px,transparent 1px) 0 100%/calc(500% / var(--span)) 12px repeat-x,
-               linear-gradient(90deg,rgba(164,171,185,.22) 0 1px,transparent 1px) 0 100%/calc(100% / var(--span)) 6px repeat-x; }
-  .since-years span { position:absolute; top:17px; left:calc(var(--y) / var(--span) * 100%); padding-left:5px; color:#757C8A; font:10px 'DM Mono',monospace; letter-spacing:.06em; }
-  .since-track { position:absolute; left:0; right:0; top:40px; height:34px; box-sizing:border-box; border:1px dashed rgba(87,131,251,.42); border-radius:2px; background:rgba(87,131,251,.045); }
-  .since-clip { position:absolute; left:-1px; top:-1px; bottom:-1px; width:calc(var(--now) / var(--span) * 100% + 1px); transform-origin:0 50%; transform:scaleX(var(--p));
-    background:repeating-linear-gradient(90deg,transparent 0 63px,rgba(9,12,18,.4) 63px 64px),linear-gradient(90deg,#6E321F,#9E482C 58%,#C75C2B); border-radius:2px 0 0 2px; }
-  .since-clip-name, .since-next { position:absolute; top:50%; transform:translateY(-50%); font:500 10px 'DM Mono',monospace; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap; }
-  .since-clip-name { left:12px; color:#EBEDF1; opacity:calc(var(--p) * 3 - 2); }
-  .since-next { right:10px; color:#5783FB; }
-  .since-head { position:absolute; top:-6px; height:84px; left:calc(var(--p) * var(--now) / var(--span) * 100%); width:2px; margin-left:-1px; background:#E9A174; box-shadow:0 0 12px rgba(199,92,43,.65); }
-  .since-head b { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); margin-bottom:5px; display:flex; align-items:center; gap:6px; padding:4px 8px; white-space:nowrap; background:#11151C; border:1px solid rgba(199,92,43,.7); border-radius:2px; color:#E9A174; font:500 9px/1 'DM Mono',monospace; letter-spacing:.16em; text-transform:uppercase; }
-  .since-head i { width:6px; height:6px; border-radius:50%; background:#C75C2B; box-shadow:0 0 8px #C75C2B; }
-  @media (max-width:640px) {
-    .since-next { display:none; }
-    .since-years span { font-size:9px; padding-left:3px; letter-spacing:0; }
-    .since-clip-name { left:8px; font-size:9px; letter-spacing:.1em; }
-  }
-  .perf-lite .since-head, .perf-lite .since-head i { box-shadow:none; }
-</style>
 <style id="eyebyte-builder-feature">
   /* 03 / Hardware: the Screen Builder gets its own full-width panel, framed like the monitors (cobalt PVW = planning).
      Idle it is a still drawing; on hover the corner handle drags the wall out to a bigger dashed outline. */
@@ -2954,58 +2919,6 @@
 </nav>
 </div>
 </section>
-<section aria-labelledby="about-title" class="section since-band" id="about">
-<div class="wrap since-inner">
-<div class="since-meta">
-<div class="eyebrow">02 / Since 1995</div>
-<span aria-hidden="true" class="since-clock">SYD · AU <i>▪</i> TOD <span data-timecode="tod">00:00:00:00</span></span>
-</div>
-<h2 class="since-title" id="about-title"><span class="since-sr">30+ Years. Still Innovating. Eyebyte has played live visuals since 1995.</span><span aria-hidden="true"><span class="since-beat"><span class="since-count" data-since-count="">30</span>+ Years.</span> <em class="since-beat">Still Innovating.</em></span></h2>
-<div aria-hidden="true" class="since-timeline" style="--now:31.94;--span:35.89">
-<div class="since-ruler"></div>
-<div class="since-years"><span style="--y:0">1995</span><span style="--y:5">2000</span><span style="--y:10">2005</span><span style="--y:15">2010</span><span style="--y:20">2015</span><span style="--y:25">2020</span><span style="--y:30">2025</span></div>
-<div class="since-track"><span class="since-clip"></span><span class="since-clip-name">Eyebyte · live mix · 1995—</span><span class="since-next">Next ›</span></div>
-<div class="since-head"><b><i></i>Live</b></div>
-</div>
-</div>
-</section>
-<script>
-  // 02 / Since 1995: the timeline sets itself from today's date, so the playhead always sits on now.
-  // The playhead scrubs from 1995 to LIVE once, and the headline counts up to 30+, the first time the band is properly
-  // on screen. Lite, data saver and reduced motion get the finished frame straight away.
-  (function () {
-    var band = document.getElementById('about');
-    var line = band && band.querySelector('.since-timeline');
-    var count = band && band.querySelector('[data-since-count]');
-    if (!line || !count) return;
-    var now = new Date();
-    var years = 30; // the headline reads 30+, so the count runs to 30 and the + stays put
-    var elapsed = (now.getTime() - new Date(1995, 0, 1).getTime()) / 31557600000;
-    line.style.setProperty('--now', elapsed.toFixed(3));
-    line.style.setProperty('--span', (elapsed / 0.89).toFixed(3)); // playhead parks at 89%, the rest is "next"
-    var root = document.documentElement;
-    var still = root.classList.contains('perf-lite') || root.classList.contains('data-saver') || !('IntersectionObserver' in window) ||
-      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    if (still) return;
-    line.style.setProperty('--p', '0');
-    count.textContent = '0';
-    var io = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      io.disconnect();
-      var start = null;
-      function step(t) {
-        if (start === null) start = t;
-        var k = Math.min(1, (t - start) / 1700);
-        var e = 1 - Math.pow(1 - k, 3);
-        line.style.setProperty('--p', e.toFixed(4));
-        count.textContent = Math.round(e * years);
-        if (k < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }, { threshold: 0.55 });
-    io.observe(band);
-  })();
-</script>
 <section class="section hardware" id="hardware">
 <div class="wrap hardware-grid">
 <div aria-label="Eyebyte P2.9 modular LED system with flexible curved panels and 4K control" class="hardware-visual hardware-monitor reveal">
@@ -3031,7 +2944,7 @@
 </div>
 </div>
 <div class="hardware-copy reveal delay-1">
-<div class="eyebrow">03 / Eyebyte hardware</div>
+<div class="eyebrow">02 / Eyebyte hardware</div>
 <h2>Peak Image Quality.<br/><span>Zero Shortcuts.</span></h2>
 <p class="hardware-lead">Beyond the boundaries of traditional displays. With latest-generation modular LED technology, we create custom screen formats conventional flat walls simply can’t match. From bespoke LED setups and projection to precision camera and control gear—all owned, managed and delivered in-house to uncompromising standards.</p>
 <p>Our modular LED system combines P2.9 pixel pitch with 5,000-nit brightness and a 7,680 Hz refresh rate. Accurate colour, IP65 protection on both the front and rear, and a 170° × 170° viewing angle complete a high-performance display system built for demanding live Australian environments.</p>
@@ -3090,7 +3003,7 @@
 <section class="section" id="capabilities">
 <div class="wrap">
 <div class="section-head reveal">
-<div><div class="eyebrow">04 / WHAT WE DO — FROM CONCEPT TO SHOWTIME</div><h2>From the first sketch.<br/>To the <em>Last beat.</em></h2></div>
+<div><div class="eyebrow">03 / WHAT WE DO — FROM CONCEPT TO SHOWTIME</div><h2>From the first sketch.<br/>To the <em>Last beat.</em></h2></div>
 <p>One joined-up process: collaborate early, design the whole visual system, execute with precision, then bring it to life in performance.</p>
 </div>
 <div class="cap-grid">
@@ -3112,7 +3025,7 @@
 <section class="section projects-section" id="projects">
 <div class="wrap">
 <div class="section-head reveal">
-<div><div class="eyebrow">05 / In the field</div><h2>Long-term trust.<br/>Live-tested work.</h2></div>
+<div><div class="eyebrow">04 / In the field</div><h2>Long-term trust.<br/>Live-tested work.</h2></div>
 <p>From enduring festival relationships to bespoke corporate activations, this is a snapshot of Eyebyte’s recent favourite event brands.</p>
 </div>
 <div class="project-list reveal">
@@ -3130,7 +3043,7 @@
 <div class="wrap">
 <div class="connect-header reveal">
 <div>
-<div class="eyebrow">06 / YOUR MOVE — CONTACT + SOCIAL</div>
+<div class="eyebrow">05 / YOUR MOVE — CONTACT + SOCIAL</div>
 <h2 id="connect-title">GOT A BIG<br/>IDEA? <span>GOOD.</span></h2>
 </div>
 <p>Tell us what you’re imagining, what the space looks like, and what you want people to feel. We’ll work from there.</p>
