@@ -77,7 +77,7 @@ html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webk
 .ch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}#wd input[type=number]{width:62px;background:#120d09;color:var(--cream);border:1px solid var(--ln);border-radius:5px;padding:2px 4px}#wd small{color:var(--mut);font-size:11px;display:block}
 textarea{width:100%;background:#120d09;color:var(--cream);border:1px solid var(--ln);border-radius:7px;padding:6px;font:11px/1.3 ui-monospace,Menlo,monospace;resize:vertical}
 @media(max-width:720px){body{flex-direction:column-reverse}#side{width:100%;height:42%;border-right:0;border-top:1px solid var(--ln)}#hint{font-size:0}#hint::after{font-size:10px}}
-#hint::after{content:"v1.057";display:block;margin-top:3px;color:#d9a441;font-weight:600;letter-spacing:.06em;opacity:.8}#shp{padding:9px}#shp.show{display:block}#shp .shh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}#shp .shh b{font-size:10px;letter-spacing:.14em;color:var(--gold)}#shp .shh small{font-size:10px;color:var(--mut)}#shp .shc{display:flex;gap:5px}#shp textarea{flex:1;min-width:0;height:30px;resize:none;overflow:hidden;white-space:nowrap;font:11px ui-monospace,Menlo,monospace;padding:7px 8px}#shp .shg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-top:5px}#shp .shg button,#shp .shc button{padding:6px 4px;font-size:12px;white-space:nowrap}#exr button{border-color:#6b4a1a}body.fs #side,body.fs #tb,body.fs #hint,body.fs #st,body.fs #wd,body.fs #dm,body.fs #shp,body.fs #toast,body.fs .logo,body.fs #cvw{display:none!important}body.fs #stage{position:fixed;inset:0}
+#hint::after{content:"v1.061";display:block;margin-top:3px;color:#d9a441;font-weight:600;letter-spacing:.06em;opacity:.8}#shp{padding:9px}#shp.show{display:block}#shp .shh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}#shp .shh b{font-size:10px;letter-spacing:.14em;color:var(--gold)}#shp .shh small{font-size:10px;color:var(--mut)}#shp .shc{display:flex;gap:5px}#shp textarea{flex:1;min-width:0;height:30px;resize:none;overflow:hidden;white-space:nowrap;font:11px ui-monospace,Menlo,monospace;padding:7px 8px}#shp .shg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-top:5px}#shp .shg button,#shp .shc button{padding:6px 4px;font-size:12px;white-space:nowrap}#exr button{border-color:#6b4a1a}body.fs #side,body.fs #tb,body.fs #hint,body.fs #st,body.fs #wd,body.fs #dm,body.fs #shp,body.fs #toast,body.fs .logo,body.fs #cvw{display:none!important}body.fs #stage{position:fixed;inset:0}
 /* floating Wiring and Share windows: drag them by the title bar */
 .wgrip{display:inline-block;width:10px;height:14px;margin-right:8px;vertical-align:-2px;opacity:.5;background-image:radial-gradient(currentColor 1.1px,transparent 1.4px);background-size:5px 5px}
 .wtabs{flex-wrap:nowrap!important;gap:4px!important;overflow-x:auto;margin:0 0 10px;padding-bottom:1px;scrollbar-width:none}
@@ -103,7 +103,7 @@ textarea{width:100%;background:#120d09;color:var(--cream);border:1px solid var(-
 
 </div>
 <div id="stage"><canvas id="c"></canvas>
-<div id="tb"><button id="bu" title="Ctrl+Z">Undo</button><button id="bf" title="F">Flip</button><button id="ba" title="Ctrl+A">All</button><button id="bfit">Fit</button><button id="bsp" title="Rotate the view 360°">⟳ 360°</button><button id="bc">Clear</button><button id="bw">Wiring</button><button id="bshare">Share</button></div><div id="shp"><div class="shh" title="Drag to move"><b><span class="wgrip" aria-hidden="true"></span>SHARE</b><small id="cm"></small></div><div class="shc"><textarea id="code" rows="1" spellcheck="false" placeholder="Paste a code to load"></textarea><button id="ld" title="Load the pasted code">Load</button></div><div class="shg"><button id="cc" title="Copy the design code">Copy code</button><button id="cl" title="Copy a link that opens this design">Copy link</button></div><div class="shg" id="exr"><button id="cvw" title="Client-facing view in a new tab">View</button><button id="exf" title="Zip with a to-scale FBX (cm) and LED textures">FBX</button><button id="exp" title="Pixel map PNG: pixel-accurate checkerboard per screen, never scaled">Pixel map</button><button id="exs" title="NovaStar screen connection file (.scr): every cabinet at its Pixel map position, data run N on port N">SCR</button></div></div><div id="toast"></div><div id="vw"></div><div id="dm"><b id="dmt"></b><div class="row" style="margin-top:6px;align-items:center"><span>W</span><input id="dmw" type="number" step="0.25" min="0.25" value="2.5"><span>H</span><input id="dmh" type="number" step="0.25" min="0.25" value="2"><span>m</span></div><small id="dmi"></small><div class="row" style="margin-top:8px"><button id="dma">Add screen</button><button id="dmx">Cancel</button></div></div><div id="wd"><div class="wh" title="Drag to move"><b style="color:var(--cream)"><span class="wgrip" aria-hidden="true"></span>Wiring plan</b><span class="row"><button id="wback">Front / back</button><button id="wx">&times;</button></span></div><div class="row wtabs"><button data-t="ov" class="on">Overview</button><button data-t="pw">Power</button><button data-t="dt">Data</button><button data-t="rs">Resolution</button><button data-t="wt">Weight</button></div><div id="wsum"></div><div id="wbody"></div></div>
+<div id="tb"><button id="bu" title="Ctrl+Z">Undo</button><button id="bf" title="F">Flip</button><button id="ba" title="Ctrl+A">All</button><button id="bfit">Fit</button><button id="bsp" title="Rotate the view 360°">⟳ 360°</button><button id="bc">Clear</button><button id="bw">Wiring</button><button id="bshare">Share</button></div><div id="shp" class="sx"><div class="shh" title="Drag to move"><b><span class="wgrip" aria-hidden="true"></span>SHARE</b><small id="cm"></small></div><div class="sx-l">Share code</div><div class="shc"><textarea id="code" rows="1" spellcheck="false" placeholder="Paste a code to load"></textarea><button id="cc" title="Copy the design code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copy</button><button id="ld" title="Load the pasted code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>Load</button></div><div class="sx-l">Link</div><div class="shg sx-2"><button id="cl" title="Copy a link that opens this design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>Copy link</button><button id="cvw" title="Client-facing view in a new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>View</button></div><div id="exr"><div class="sx-l">Export</div><div class="sx-g"><button class="sx-t" id="exf" title="Zip with a to-scale FBX (cm) and LED textures"><span class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span><b>FBX</b><small>3D model, to scale</small></button><button class="sx-t" id="exp" title="Pixel map PNG: pixel-accurate checkerboard per screen, never scaled"><span class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/></svg></span><b>Pixel map</b><small>PNG, never scaled</small></button><button class="sx-t" id="exs" title="Zip with the NovaStar screen connection file (.scr) and a readme: every cabinet at its Pixel map position, data run N on port N"><span class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="10" rx="2"/><path d="M8 15v2.5M12 15v4M16 15v2.5"/><path d="M8 9h8"/></svg></span><b>SCR</b><small>NovaStar layout, zip</small></button><button class="sx-t" id="exres" title="Resolume Arena Advanced Output preset (.xml): one slice per screen, output at the Pixel map positions, input laid out as the orthographic front view, never scaled"><span class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21 8l-9 4.5L3 8z"/><path d="M3 12.2l9 4.5 9-4.5"/><path d="M3 16.4l9 4.5 9-4.5"/></svg></span><b>Resolume</b><small>Advanced Output</small></button><button class="sx-t" id="exspec" title="Specification PDF: renders, sizes, weight, power, data, pixel map and Resolume map"><span class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 15.5h5M10 8.5h1.5"/></svg></span><b>Spec</b><small>PDF document</small></button><button class="sx-t sx-all" id="exall" title="One zip with every export in its own folder"><span class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M3 4.5h18V8H3z"/><path d="M12 11v6"/><path d="M9.5 14.6 12 17l2.5-2.4"/></svg></span><b>All</b><small>Every file, zipped</small></button></div></div></div><div id="toast"></div><div id="vw"></div><div id="dm"><b id="dmt"></b><div class="row" style="margin-top:6px;align-items:center"><span>W</span><input id="dmw" type="number" step="0.25" min="0.25" value="2.5"><span>H</span><input id="dmh" type="number" step="0.25" min="0.25" value="2"><span>m</span></div><small id="dmi"></small><div class="row" style="margin-top:8px"><button id="dma">Add screen</button><button id="dmx">Cancel</button></div></div><div id="wd"><div class="wh" title="Drag to move"><b style="color:var(--cream)"><span class="wgrip" aria-hidden="true"></span>Wiring plan</b><span class="row"><button id="wback">Front / back</button><button id="wx">&times;</button></span></div><div class="row wtabs"><button data-t="ov" class="on">Overview</button><button data-t="pw">Power</button><button data-t="dt">Data</button><button data-t="rs">Resolution</button><button data-t="wt">Weight</button></div><div id="wsum"></div><div id="wbody"></div></div>
 <div id="st"><b id="sz">&mdash;</b><span id="sc"></span></div>
 <div id="hint"><kbd>Click</kbd> place / select &middot; <kbd>Alt</kbd> new screen on floor &middot; <kbd>Drag</kbd> orbit<br><kbd>1</kbd>&ndash;<kbd>5</kbd> panel type &middot; <kbd>V</kbd>/<kbd>Esc</kbd>/<kbd>0</kbd> select tool<br><kbd>R</kbd> rotate &middot; <kbd>F</kbd> flip &middot; <kbd>Q</kbd>/<kbd>E</kbd> turn screen (<kbd>Shift</kbd> fine)<br><kbd>&larr;&uarr;&darr;&rarr;</kbd> move (<kbd>Shift</kbd> &times;4) &middot; <kbd>Del</kbd> delete &middot; <kbd>T</kbd> stack<br><kbd>Ctrl</kbd>+<kbd>Z</kbd> undo &middot; <kbd>A</kbd> all &middot; <kbd>C</kbd>/<kbd>X</kbd>/<kbd>V</kbd> copy/cut/paste<br><kbd>Tab</kbd> full screen &mdash; hides all UI, <kbd>Tab</kbd> again to return</div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -844,4 +844,352 @@ function procCheck(){const c=window.SBPROC,R=wiring(),ports=R.dt.length,K=168*16
    (k.full?'<small>Ports are filled to the limit on at least one screen to fit this processor, so some runs end part-way along a row.</small>':''):'');
   b.prepend(d);$('#wps').onchange=e=>{window.SBPROC=SBPROCS.find(q=>q.id===e.target.value)||SBPROCS[0];try{localStorage.setItem('sb-proc',window.SBPROC.id)}catch(x){}if(window.WSEL)window.WSEL=null;drawWire();renderWire()}};
  try{if(typeof uiX==='function'&&uiReady)uiX()}catch(e){}})();
+</script><script>
+/* v1.058 (front view made strictly orthographic, matching the Front button, in v1.059): Resolume Arena Advanced Output export (the Resolume button in Share).
+   OUTPUT side - one slice per screen, at exactly the Pixel map position and size (same layout as the Pixel map PNG and the .scr file).
+   INPUT side  - the same slices, same pixel size (never scaled), arranged as a flat orthographic front view of the rig (no perspective):
+                 gaps are the builder's gaps at 336 px per metre (168 px per 500 mm), and mirrored screens are snapped exactly symmetrical.
+   A screen that is angled, curved or edge-on to the front view is seen narrower than its real pixel width, so its space in the input map
+   is opened up to its full pixel width; the gaps around it keep their true size. */
+(function(){
+const KPM=168/.5,SYM_TOL=84; // px per metre; symmetry snap tolerance = 250 mm
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// world position of a point on a screen's sheet
+function wpt(sc,u,v,o,t){surf(sc,u,v,o);t.set(o[0],o[1],o[2]).applyMatrix4(gm[sc].g.matrixWorld);o[0]=t.x;o[1]=t.y;o[2]=t.z}
+// the view: a straight orthographic front view, the same direction as the builder's Front button (no perspective, no viewing distance)
+function audience(){root.updateMatrixWorld(true);const s=SC[Object.keys(SC)[0]],y=s&&s.yaw||0,fx=Math.sin(y),fz=Math.cos(y);
+ return{fx,fz,rx:fz,rz:-fx}} // r = screen-right in the front view
+// one axis of the input map. it=[{a,b,w}] : a..b is its extent in the front view (px), w is the real pixel size. Returns the start of each.
+function lay1(it){it.forEach(q=>{if(q.b-q.a<1){q.a=q.b=(q.a+q.b)/2}});
+ const all=[];it.forEach(q=>all.push(q.a,q.b));all.sort((x,y)=>x-y);const cl=[];all.forEach(v=>{const c=cl[cl.length-1];if(c&&v-c.hi<=1.5){c.hi=v;c.n++;c.s+=v}else cl.push({lo:v,hi:v,n:1,s:v})});
+ const T=cl.map(c=>c.s/c.n),ix=v=>{let k=0;while(k<cl.length-1&&v>cl[k].hi+1e-9)k++;return k};
+ it.forEach(q=>{q.ka=ix(q.a);q.kb=ix(q.b)});
+ const n=T.length,ins=new Array(n).fill(0),fm=new Array(n).fill(0),fp=new Array(n).fill(0);
+ it.forEach(q=>{if(q.ka===q.kb)ins[q.ka]=Math.max(ins[q.ka],q.w)});
+ for(let k=0;k<n;k++){fp[k]=fm[k]+ins[k];if(k<n-1){const L=T[k+1]-T[k];let s=1;it.forEach(q=>{if(q.ka<=k&&q.kb>=k+1)s=Math.max(s,q.w/(T[q.kb]-T[q.ka]))});fm[k+1]=fp[k]+L*s}}
+ return it.map(q=>{const s0=q.ka===q.kb?fm[q.ka]:fp[q.ka],s1=q.ka===q.kb?fp[q.ka]:fm[q.kb];return Math.round(Math.round((s0+(s1-s0-q.w)/2)*1e3)/1e3)})}
+// snap mirrored screens exactly symmetrical about the centre line that pairs up the most screens
+function symSnap(S){const cx=s=>s.x+s.w/2,x0=Math.min(...S.map(s=>s.x)),x1=Math.max(...S.map(s=>s.x+s.w)),mid=(x0+x1)/2,cand=[mid,...S.map(cx)];
+ for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++)if(S[i].w===S[j].w&&S[i].h===S[j].h)cand.push((cx(S[i])+cx(S[j]))/2);
+ const match=c=>{const used=new Set(),self=[],pairs=[];
+  S.forEach((s,i)=>{if(Math.abs(cx(s)-c)<=SYM_TOL/2){used.add(i);self.push(s)}});
+  S.forEach((s,i)=>{if(used.has(i))return;let best=-1,bd=1e9;S.forEach((t,j)=>{if(j===i||used.has(j)||t.w!==s.w||t.h!==s.h||(cx(s)-c)*(cx(t)-c)>=0)return;
+    const d=Math.abs(cx(s)+cx(t)-2*c),dy=Math.abs(s.y-t.y);if(d<=SYM_TOL&&dy<=SYM_TOL&&d+dy<bd){bd=d+dy;best=j}});
+   if(best>=0){used.add(i);used.add(best);pairs.push(cx(s)<c?[s,S[best]]:[S[best],s])}});
+  return{c,self,pairs,n:used.size}};
+ let M=null;cand.forEach(c=>{const m=match(c);if(!M||m.n>M.n||(m.n===M.n&&Math.abs(c-mid)<Math.abs(M.c-mid)-1e-6))M=m});
+ const even=M.self.some(s=>s.w%2===0)||!M.self.length,c=even?Math.round(M.c):Math.floor(M.c)+.5;let moved=0,far=0;
+ const put=(s,x,y)=>{x=Math.round(x);y=Math.round(y);const d=Math.max(Math.abs(s.x-x),Math.abs(s.y-y));if(d){moved++;far=Math.max(far,d)}s.x=x;s.y=y};
+ M.self.forEach(s=>put(s,c-s.w/2,s.y));
+ M.pairs.forEach(([l,r])=>{const d=Math.round(((c-(l.x+l.w))+(r.x-c))/2),y=Math.round((l.y+r.y)/2);put(l,c-d-l.w,y);put(r,c+d,y)});
+ return{matched:M.n,total:S.length,moved,far}}
+// the whole job: output rects from the Pixel map layout, input rects from the orthographic front view
+function roLayout(){const L=pmLayout(),A=audience(),t=new THREE.Vector3(),o=[0,0,0],S=[];
+ L.place.slice().sort((a,b)=>a.i-b.i).forEach(r=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;
+  P.forEach(p=>{if(p.sc!=r.id)return;const[w,h]=dm(p),nu=w*8,nv=h*2;for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){wpt(p.sc,(p.x+w*i/nu)*G,(p.y+h*j/nv)*G,o,t);
+    const X=(o[0]*A.rx+o[2]*A.rz)*KPM,Y=-o[1]*KPM;a=Math.min(a,X);b=Math.max(b,X);c=Math.min(c,Y);d=Math.max(d,Y)}});
+  S.push({i:r.i,id:r.id,name:'Screen '+(r.i+1),w:r.w,h:r.h,ox:Math.round(r.x),oy:Math.round(r.y),a,b,c,d})});
+ const xs=lay1(S.map(s=>({a:s.a,b:s.b,w:s.w}))),ys=lay1(S.map(s=>({a:s.c,b:s.d,w:s.h})));S.forEach((s,k)=>{s.x=xs[k];s.y=ys[k]});
+ const sym=symSnap(S),mx=Math.min(...S.map(s=>s.x)),my=Math.min(...S.map(s=>s.y));S.forEach(s=>{s.x-=mx;s.y-=my});
+ const W=Math.max(...S.map(s=>s.x+s.w)),H=Math.max(...S.map(s=>s.y+s.h));let lap=0;
+ for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const p=S[i],q=S[j];if(p.x<q.x+q.w&&q.x<p.x+p.w&&p.y<q.y+q.h&&q.y<p.y+p.h)lap++}
+ return{S,W,H,OW:L.W,OH:L.H,sym,lap}}
+window.roLayout=roLayout;
+// ---- the preset file. Element and attribute names follow presets saved by Resolume Arena 7.
+function roXml(R,name){const now=Date.now();let seq=0;const id=()=>now+seq++,T=n=>'\t'.repeat(n);
+ const vs=(p,n)=>p.map(q=>T(n)+'<v x="'+q[0]+'" y="'+q[1]+'"/>').join('\n'),rc=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+ const num=v=>String(Math.round(v*1e6)/1e6);
+ const sl=R.S.map(s=>{const out=rc(s.ox,s.oy,s.w,s.h),bz=[];for(let r=0;r<4;r++)for(let c=0;c<4;c++)bz.push([num(s.ox+s.w*c/3),num(s.oy+s.h*r/3)]);
+  return T(5)+'<Slice uniqueId="'+id()+'">\n'+T(6)+'<Params name="Common">\n'+T(7)+'<Param name="Name" T="STRING" default="Layer" value="'+esc(s.name)+'"/>\n'+T(7)+'<Param name="Enabled" T="BOOL" default="1" value="1"/>\n'+T(6)+'</Params>\n'+
+   T(6)+'<Params name="Input">\n'+T(7)+'<ParamChoice name="Input Source" default="0:1" value="0:1" storeChoices="0"/>\n'+T(6)+'</Params>\n'+
+   T(6)+'<Params name="Output">\n'+T(7)+'<Param name="Flip" T="UINT8" default="0" value="0"/>\n'+T(6)+'</Params>\n'+
+   T(6)+'<InputRect orientation="0">\n'+vs(rc(s.x,s.y,s.w,s.h),7)+'\n'+T(6)+'</InputRect>\n'+
+   T(6)+'<OutputRect orientation="0">\n'+vs(out,7)+'\n'+T(6)+'</OutputRect>\n'+
+   T(6)+'<Warper>\n'+T(7)+'<Params name="Warper">\n'+T(8)+'<ParamChoice name="Point Mode" default="PM_LINEAR" value="PM_LINEAR" storeChoices="0"/>\n'+T(8)+'<Param name="Flip" T="UINT8" default="0" value="0"/>\n'+T(7)+'</Params>\n'+
+   T(7)+'<BezierWarper controlWidth="4" controlHeight="4">\n'+T(8)+'<vertices>\n'+vs(bz,9)+'\n'+T(8)+'</vertices>\n'+T(7)+'</BezierWarper>\n'+
+   T(7)+'<Homography>\n'+T(8)+'<src>\n'+vs(out,9)+'\n'+T(8)+'</src>\n'+T(8)+'<dst>\n'+vs(out,9)+'\n'+T(8)+'</dst>\n'+T(7)+'</Homography>\n'+T(6)+'</Warper>\n'+T(5)+'</Slice>'}).join('\n');
+ return '<?xml version="1.0" encoding="utf-8"?>\n<XmlState name="'+esc(name)+'">\n'+T(1)+'<versionInfo name="Resolume Arena" majorVersion="7" minorVersion="27" microVersion="0" revision="14395"/>\n'+
+  T(1)+'<ScreenSetup name="ScreenSetup">\n'+T(2)+'<Params name="ScreenSetupParams"/>\n'+T(2)+'<CurrentCompositionTextureSize width="'+R.W+'" height="'+R.H+'"/>\n'+T(2)+'<screens>\n'+
+  T(3)+'<Screen name="Output 1" uniqueId="'+id()+'">\n'+T(4)+'<Params name="Params">\n'+T(5)+'<Param name="Name" T="STRING" default="" value="Output 1"/>\n'+T(5)+'<Param name="Enabled" T="BOOL" default="1" value="1"/>\n'+T(5)+'<Param name="Hidden" T="BOOL" default="0" value="0"/>\n'+T(4)+'</Params>\n'+
+  T(4)+'<guides>\n'+T(5)+'<ScreenGuide name="ScreenGuide" type="0"/>\n'+T(5)+'<ScreenGuide name="ScreenGuide" type="1"/>\n'+T(4)+'</guides>\n'+
+  T(4)+'<layers>\n'+sl+'\n'+T(4)+'</layers>\n'+
+  T(4)+'<OutputDevice>\n'+T(5)+'<OutputDeviceVirtual name="Output 1" deviceId="VirtualOutput 1" width="'+R.OW+'" height="'+R.OH+'"/>\n'+T(4)+'</OutputDevice>\n'+T(3)+'</Screen>\n'+T(2)+'</screens>\n'+T(1)+'</ScreenSetup>\n</XmlState>\n'}
+window.roXml=roXml;
+// ---- input map PNG at composition size: each screen keeps its Pixel map colour, and one big circle and cross run over the whole rig
+function roInputCanvas(R){const cv=document.createElement('canvas');cv.width=R.W;cv.height=R.H;const x=cv.getContext('2d'),F=Math.max(1,Math.round(R.W/1920));
+ x.fillStyle='#000';x.fillRect(0,0,R.W,R.H);
+ R.S.forEach(r=>{const[lt,dk]=PM_COL[r.i%PM_COL.length],cell=168,cx=r.x+r.w/2,cy=r.y+r.h/2,m=Math.min(r.w,r.h);
+  x.save();x.beginPath();x.rect(r.x,r.y,r.w,r.h);x.clip();
+  for(let j=0;j*cell<r.h;j++)for(let i=0;i*cell<r.w;i++){x.fillStyle=(i+j)%2?dk:lt;x.fillRect(r.x+i*cell,r.y+j*cell,cell,cell)}
+  x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=1;x.beginPath();for(let i=0;i<=r.w/cell;i++){x.moveTo(r.x+i*cell+.5,r.y);x.lineTo(r.x+i*cell+.5,r.y+r.h)}for(let j=0;j<=r.h/cell;j++){x.moveTo(r.x,r.y+j*cell+.5);x.lineTo(r.x+r.w,r.y+j*cell+.5)}x.stroke();
+  x.fillStyle='#f00';const rr=Math.max(4,m*.012);[[r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.h],[r.x+r.w,r.y+r.h]].forEach(c=>{x.beginPath();x.arc(c[0],c[1],rr,0,6.2832);x.fill()});x.restore()});
+ // rig-wide guides: they cross every gap, so a break in a line on the real screens means a wrong position
+ x.strokeStyle='#fff';x.lineWidth=Math.max(2,2*F);x.beginPath();x.arc(R.W/2,R.H/2,Math.min(R.W,R.H)/2-x.lineWidth,0,6.2832);x.moveTo(0,0);x.lineTo(R.W,R.H);x.moveTo(R.W,0);x.lineTo(0,R.H);x.moveTo(R.W/2,0);x.lineTo(R.W/2,R.H);x.moveTo(0,R.H/2);x.lineTo(R.W,R.H/2);x.stroke();
+ R.S.forEach(r=>{const cx=r.x+r.w/2,cy=r.y+r.h/2,m=Math.min(r.w,r.h),fs=Math.max(14,Math.min(64*F,m*.09)),f2=fs*.55,info=r.x+', '+r.y+' // '+r.w+' x '+r.h;x.textAlign='center';x.textBaseline='middle';
+  x.font='bold '+fs+'px Arial,Helvetica,sans-serif';const w1=x.measureText(r.name).width+fs*.5;x.fillStyle='#000';x.fillRect(cx-w1/2,cy-fs*1.15,w1,fs*1.15);x.fillStyle='#fff';x.fillText(r.name,cx,cy-fs*.57);
+  x.font=f2+'px Arial,Helvetica,sans-serif';const w2=x.measureText(info).width+f2*.8;x.fillStyle='#fff';x.fillRect(cx-w2/2,cy,w2,f2*1.4);x.fillStyle='#000';x.fillText(info,cx,cy+f2*.72)});
+ return cv}
+function roNotes(R,base){const pad=(s,n)=>(s+' '.repeat(n)).slice(0,n),L=[];
+ L.push('EYEBYTE SCREEN BUILDER - RESOLUME ARENA ADVANCED OUTPUT','',
+  'Composition size (input map): '+R.W+' x '+R.H,'Output size (pixel map):      '+R.OW+' x '+R.OH,'Scale: 168 px per 500 mm (336 px per metre). Nothing is scaled: every slice is the same pixel size in and out.','Input map: orthographic front view (the Front button), no perspective.','',
+  'HOW TO USE','1. Copy "'+base+'.xml" into Documents/Resolume Arena/Presets/Advanced Output/',
+  '2. In Arena set the composition size to '+R.W+' x '+R.H+' (Composition > Settings).','3. Output > Advanced, then pick "'+base+'" from the preset list.',
+  '4. Output 1 loads as a Virtual Output. Set its Device to the display or card that feeds the LED processor ('+R.OW+' x '+R.OH+').',
+  '5. Play the input map PNG as a clip. The Output Transformation stage should then look like the pixel map PNG, colour for colour.','',
+  'SLICES','name       input x, y           output x, y          size');
+ R.S.forEach(s=>L.push(pad(s.name,11)+pad(s.x+', '+s.y,21)+pad(s.ox+', '+s.oy,21)+s.w+' x '+s.h));
+ L.push('','Symmetry: '+(R.sym.matched>1?R.sym.matched+' of '+R.sym.total+' screens are mirrored about the centre line'+(R.sym.moved?' ('+R.sym.moved+' nudged, at most '+R.sym.far+' px)':' (already exact)'):'no mirrored screens found, positions are as built'));
+ if(R.sym.matched<R.sym.total&&R.sym.matched>1)L.push('The other '+(R.sym.total-R.sym.matched)+' have no mirror partner within 250 mm and stay where they were built.');
+ if(R.lap)L.push('Note: '+R.lap+' pair'+(R.lap>1?'s':'')+' of screens overlap in the input map, because one sits in front of the other in the front view.');
+ return L.join('\r\n')+'\r\n'}
+const blobBytes=cv=>new Promise((ok,no)=>cv.toBlob(b=>b?b.arrayBuffer().then(a=>ok(new Uint8Array(a)),no):no(new Error('the image is too large for this browser')),'image/png'));
+async function roFiles(){const B=window.SBBRAND,R=roLayout(),base=B.n+' '+R.W+'x'+R.H+' to '+R.OW+'x'+R.OH,enc=new TextEncoder();
+ return{R,files:[{name:base+'.xml',data:enc.encode(roXml(R,base))},{name:'READ ME.txt',data:enc.encode(roNotes(R,base))},
+  {name:'input-map-'+R.W+'x'+R.H+'.png',data:await blobBytes(roInputCanvas(R))},{name:'pixel-map-'+R.OW+'x'+R.OH+'.png',data:await blobBytes(await pixelMapCanvas())}]}}
+async function exportResolume(){if(!P.length)return toast('Add some panels first');toast('Building the Resolume preset\u2026');
+ try{const{R,files}=await roFiles();dl(zipStore(files),window.SBBRAND.slug+'-resolume-'+R.W+'x'+R.H+'.zip');
+  toast('Resolume preset exported \u00b7 composition '+R.W+' \u00d7 '+R.H+' \u00b7 '+R.S.length+' slice'+(R.S.length>1?'s':''))}catch(e){toast('Resolume export failed: '+e.message)}}
+window.roFiles=roFiles;window.roInputCanvas=roInputCanvas;
+window.exportResolume=exportResolume;
+(function(){const b=$('#exres');if(b)b.onclick=exportResolume})();
+})();
+</script><style>
+/* v1.060: Share window redesign. Colours come from the builder's own theme variables. */
+#shp.sx{width:340px;padding:12px 12px 13px;border-radius:14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#shp.sx.show~#wd{right:362px}
+#shp.sx .shh{align-items:center;margin-bottom:2px;padding-bottom:9px;border-bottom:1px solid var(--ln)}
+#shp.sx .shh b{font-size:11px;letter-spacing:.2em}
+#shp.sx .shh small{font-size:10.5px;font-weight:600;color:var(--gold)}
+#shp.sx .sx-l{font-size:9.5px;line-height:1;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--mut);margin:12px 0 6px}
+#shp.sx svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#shp.sx button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;font-weight:600;background:color-mix(in srgb,var(--tx) 6%,transparent);color:var(--cream);border:1px solid var(--ln);transition:border-color .15s,transform .15s,background .15s}
+#shp.sx button:hover{border-color:var(--gold)}
+#shp.sx button:active{transform:translateY(1px)}
+#shp.sx .shc{gap:6px}
+#shp.sx textarea{height:36px;border-radius:9px;border:1px solid var(--ln);background:color-mix(in srgb,var(--tx) 4%,transparent);color:var(--cream);padding:10px 10px;font-size:11px}
+#shp.sx textarea:focus{outline:none;border-color:var(--gold)}
+#shp.sx .shc button{height:36px;padding:0 11px;font-size:12px}
+#shp.sx .sx-2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+#shp.sx .sx-2 button{height:36px;padding:0 8px;font-size:12.5px}
+body.view #shp.sx #cvw{display:none}
+body.view #shp.sx .sx-2{grid-template-columns:1fr}
+#shp.sx .sx-g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#shp.sx .sx-t{display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;column-gap:9px;row-gap:2px;align-items:center;justify-items:start;text-align:left;padding:9px 10px;min-height:54px;white-space:normal}
+#shp.sx .sx-t:hover{transform:translateY(-1px)}
+#shp.sx .sx-t:active{transform:none}
+#shp.sx .sx-i{grid-row:1/3;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 15%,transparent);color:var(--gold)}
+#shp.sx .sx-t b{font-size:13px;line-height:1.1;align-self:end;color:var(--cream)}
+#shp.sx .sx-t small{font-size:10.5px;line-height:1.15;align-self:start;font-weight:500;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#shp.sx .sx-all{background:var(--gold);border-color:var(--gold)}
+#shp.sx .sx-all b,#shp.sx .sx-all small{color:#1a1006}
+#shp.sx .sx-all small{opacity:.78}
+#shp.sx .sx-all .sx-i{background:color-mix(in srgb,#1a1006 16%,transparent);color:#1a1006}
+#shp.sx .sx-all:hover{filter:brightness(1.08)}
+#shp.sx .sx-t.busy{pointer-events:none;opacity:.62}
+#shp.sx .sx-t.busy .sx-i svg{animation:sxspin 1s linear infinite}
+@keyframes sxspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#shp.sx .sx-t.busy .sx-i svg{animation:none}}
+@media(max-width:720px){#shp.sx{width:auto}}
+</style>
+<script>
+/* v1.060: redesigned Share window, a Spec PDF (branded, built in the browser with no outside library), and All (one zip, a folder per export).
+   v1.061: SCR downloads as a zip with a readme about antivirus warnings; the Share code file in All is a themed HTML page. */
+(function(){
+window.SBVER='v1.061';const B=window.SBBRAND={"n": "Eyebyte", "slug": "eyebyte", "tag": "EB", "url": "eyebyte.tv", "logo": ".logo img", "word": "", "band": [12, 9, 7], "bandInk": [243, 223, 174], "bandMut": [160, 140, 108], "accent": [180, 82, 30], "ink": [24, 19, 14]};
+const lat=s=>{const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u};
+const durl=u=>lat(atob(u.slice(u.indexOf(',')+1)));
+const pngOf=cv=>new Promise((ok,no)=>cv.toBlob(b=>b?b.arrayBuffer().then(a=>ok(new Uint8Array(a)),no):no(new Error('the image is too large for this browser')),'image/png'));
+const refOf=c=>{let h=2166136261;for(let i=0;i<c.length;i++){h^=c.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16).toUpperCase().padStart(8,'0').slice(0,6)};
+const pubLink=c=>{const k=document.querySelector('link[rel=canonical]');return((k&&k.href)||location.href.split('#')[0])+'#'+c};
+// ---------- a small PDF writer: A4, Helvetica / Helvetica-Bold / Courier, filled boxes, lines, JPEG images and links. y is measured from the top.
+function mkPdf(title){const PW=595.28,PH=841.89,pages=[],imgs=[];let cur=null;const mc=document.createElement('canvas').getContext('2d');
+ const raw=(s,z,b,m)=>{if(m)return s.length*z*.6;mc.font=(b?'bold ':'')+'100px Arial,Helvetica,sans-serif';return mc.measureText(s).width*z/100};
+ // a superscript 2 is drawn as a small raised 2, so it shows in every PDF viewer
+ const seg=s=>String(s).split(/(\u00b2)/).filter(q=>q!==''),tw=(s,z,b,m)=>seg(s).reduce((w,q)=>w+(q==='\u00b2'?raw('2',z*.6,b,m):raw(q,z,b,m)),0);
+ const W={0x20AC:128,0x2026:133,0x2018:145,0x2019:146,0x201C:147,0x201D:148,0x2022:149,0x2013:150,0x2014:151};
+ const enc=s=>{let o='';for(const ch of String(s)){let c=ch.codePointAt(0);if(c>255)c=W[c]||63;if(c===40||c===41||c===92)o+='\\';o+=String.fromCharCode(c)}return o};
+ const n=v=>String(Math.round(v*100)/100),col=(c,op)=>n(c[0]/255)+' '+n(c[1]/255)+' '+n(c[2]/255)+' '+op;
+ return{PW,PH,tw,get count(){return pages.length},
+  page(){cur={ops:[],links:[]};pages.push(cur)},
+  on(i,fn){const k=cur;cur=pages[i];fn();cur=k},
+  rect(x,y,w,h,c){cur.ops.push(col(c,'rg')+' '+n(x)+' '+n(PH-y-h)+' '+n(w)+' '+n(h)+' re f')},
+  box(x,y,w,h,c,lw){cur.ops.push(col(c,'RG')+' '+n(lw||.5)+' w '+n(x)+' '+n(PH-y-h)+' '+n(w)+' '+n(h)+' re S')},
+  line(x1,y1,x2,y2,c,lw){cur.ops.push(col(c,'RG')+' '+n(lw||.5)+' w '+n(x1)+' '+n(PH-y1)+' m '+n(x2)+' '+n(PH-y2)+' l S')},
+  text(s,x,y,z,o){o=o||{};s=String(s);const w=tw(s,z,o.b,o.m)+(o.sp||0)*s.length;if(o.a==='r')x-=w;else if(o.a==='c')x-=w/2;
+   seg(s).forEach(q=>{const up=q==='\u00b2',zz=up?z*.6:z,t=up?'2':q;cur.ops.push('BT '+col(o.c||[0,0,0],'rg')+' /'+(o.m?'F3':o.b?'F2':'F1')+' '+n(zz)+' Tf '+n(o.sp||0)+' Tc '+n(x)+' '+n(PH-y+(up?z*.36:0))+' Td ('+enc(t)+') Tj ET');x+=raw(t,zz,o.b,o.m)+(o.sp||0)*t.length});return w},
+  image(im,x,y,w,h){cur.ops.push('q '+n(w)+' 0 0 '+n(h)+' '+n(x)+' '+n(PH-y-h)+' cm /'+im.name+' Do Q')},
+  addImage(bytes,w,h){const im={name:'I'+(imgs.length+1),bytes,w,h};imgs.push(im);return im},
+  link(x,y,w,h,url){cur.links.push({x,y,w,h,url})},
+  build(){const parts=[],offs=[];let len=0,id=6;const put=d=>{if(typeof d==='string')d=lat(d);parts.push(d);len+=d.length};
+   const obj=(i,body,st)=>{offs[i]=len;put(i+' 0 obj\n'+body+'\n');if(st){put('stream\n');put(st);put('\nendstream\n')}put('endobj\n')};
+   put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');imgs.forEach(im=>im.id=++id);pages.forEach(p=>{p.cid=++id;p.lids=p.links.map(()=>++id);p.id=++id});
+   obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map(p=>p.id+' 0 R').join(' ')+'] >>');
+   ['Helvetica','Helvetica-Bold','Courier'].forEach((f,i)=>obj(3+i,'<< /Type /Font /Subtype /Type1 /BaseFont /'+f+' /Encoding /WinAnsiEncoding >>'));
+   obj(6,'<< /Title ('+enc(title)+') /Creator ('+enc(B.n+' Screen Builder')+') /Producer ('+enc(B.n+' Screen Builder')+') >>');
+   imgs.forEach(im=>obj(im.id,'<< /Type /XObject /Subtype /Image /Width '+im.w+' /Height '+im.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.bytes.length+' >>',im.bytes));
+   const xo=imgs.length?' /XObject << '+imgs.map(im=>'/'+im.name+' '+im.id+' 0 R').join(' ')+' >>':'';
+   pages.forEach(p=>{const s=lat(p.ops.join('\n'));obj(p.cid,'<< /Length '+s.length+' >>',s);
+    p.links.forEach((l,i)=>obj(p.lids[i],'<< /Type /Annot /Subtype /Link /Rect ['+n(l.x)+' '+n(PH-l.y-l.h)+' '+n(l.x+l.w)+' '+n(PH-l.y)+'] /Border [0 0 0] /A << /S /URI /URI ('+enc(l.url)+') >> >>'));
+    obj(p.id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >>'+xo+' >> /Contents '+p.cid+' 0 R'+(p.lids.length?' /Annots ['+p.lids.map(i=>i+' 0 R').join(' ')+']':'')+' >>')});
+   const xr=len;put('xref\n0 '+(id+1)+'\n0000000000 65535 f \n');for(let i=1;i<=id;i++)put(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+   put('trailer\n<< /Size '+(id+1)+' /Root 1 0 R /Info 6 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+   const out=new Uint8Array(len);let o=0;parts.forEach(p=>{out.set(p,o);o+=p.length});return out}}}
+// ---------- pictures for the document
+const jpgOf=(cv,q)=>({bytes:durl(cv.toDataURL('image/jpeg',q||.88)),w:cv.width,h:cv.height});
+function fitCanvas(src,maxW){if(src.width<=maxW)return src;const c=document.createElement('canvas');c.width=maxW;c.height=Math.round(src.height*maxW/src.width);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);return c}
+// 3D renders straight off the builder's own canvas, then everything is put back exactly as it was
+function specShots(){const keep={th,ph,dist,tg:tg.clone(),spin,sel:new Set(sel),wire:wireOn,wsel:window.WSEL},S={};
+ const pr=rd.getPixelRatio(),sz=rd.getSize(new THREE.Vector2()),asp=cam.aspect,y0=(SC[Object.keys(SC)[0]]||{}).yaw||0;
+ const snap=(w,h,t,p,k)=>{rd.setPixelRatio(1);rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fit();th=t;ph=p;dist*=k;camUpd();rd.setRenderTarget(null);rd.render(sc,cam);return jpgOf(cvs,.88)};
+ try{sel=new Set();spin=false;window.WSEL=null;if(wireOn)wireToggle(false);build();
+  S.hero=snap(1600,900,y0+.52,1.2,.84);S.front=snap(1600,760,y0,1.5,.74);S.plan=snap(1600,620,y0,.14,.76);
+  wireToggle(true);S.wire=snap(1600,900,y0+Math.PI,1.5,.74);wireToggle(false)}
+ finally{rd.setPixelRatio(pr);rd.setSize(sz.x,sz.y,false);cam.aspect=asp;cam.updateProjectionMatrix();sel=keep.sel;window.WSEL=keep.wsel;if(keep.wire)wireToggle(true);build();
+  th=keep.th;ph=keep.ph;dist=keep.dist;tg.copy(keep.tg);spin=keep.spin;camUpd()}
+ return S}
+function logoJpg(){const im=document.querySelector(B.logo);if(!im||!im.complete||!im.naturalWidth)return null;const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');
+ x.fillStyle='rgb('+B.band.join(',')+')';x.fillRect(0,0,c.width,c.height);
+ if(B.word){const r=c.width*.26;x.beginPath();x.moveTo(r,0);x.arcTo(c.width,0,c.width,c.height,r);x.arcTo(c.width,c.height,0,c.height,r);x.arcTo(0,c.height,0,0,r);x.arcTo(0,0,c.width,0,r);x.closePath();x.clip()}
+ x.drawImage(im,0,0);return jpgOf(c,.95)}
+// ---------- the Spec document
+async function specPdf(){const R=wiring(),ids=Object.keys(SC).filter(id=>P.some(p=>p.sc==id)),no={};ids.forEach((id,i)=>no[id]=i+1);
+ const tot=P.reduce((s,p)=>s+area(p),0),D=ids.map(id=>scrDims(id)),px=D.reduce((s,d)=>s+d.px*d.py,0),L=roLayout(),pc=procCheck(),code=encode(),ref=B.tag+'-'+refOf(code),link=pubLink(code);
+ const date=new Date().toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}),f=(v,d)=>v.toFixed(d),th0=v=>Math.round(v).toLocaleString('en-AU');
+ const shots=specShots(),pm=jpgOf(fitCanvas(await pixelMapCanvas(),2200),.86),im=jpgOf(fitCanvas(window.roInputCanvas(L),2200),.86),lg=logoJpg();
+ const pdf=mkPdf(B.n+' screen specification '+ref),PW=pdf.PW,PH=pdf.PH,M=40,CW=PW-2*M,INK=B.ink,MUT=[108,114,122],LN=[220,224,229],SOFT=[245,246,248],SOFT2=[233,236,240],AC=B.accent,WH=[255,255,255];
+ const I={};for(const k in shots)I[k]=pdf.addImage(shots[k].bytes,shots[k].w,shots[k].h);I.pm=pdf.addImage(pm.bytes,pm.w,pm.h);I.im=pdf.addImage(im.bytes,im.w,im.h);if(lg)I.lg=pdf.addImage(lg.bytes,lg.w,lg.h);
+ let y=0;const BOT=PH-54;
+ const head=()=>{const H=62;pdf.rect(0,0,PW,H,B.band);pdf.rect(0,H,PW,2.5,AC);let x=M;
+  if(I.lg){const h=B.word?34:25,w=h*I.lg.w/I.lg.h;pdf.image(I.lg,x,(H-h)/2,w,h);x+=w+11}
+  if(B.word||!I.lg)pdf.text(B.word||B.n.toUpperCase(),x,H/2+4.8,13.5,{b:1,c:B.bandInk,sp:2.4});
+  pdf.text('SCREEN SPECIFICATION',PW-M,H/2-1.5,8.2,{b:1,c:B.bandInk,a:'r',sp:1.5});pdf.text(ref+'  ·  '+date,PW-M,H/2+10.5,7.6,{c:B.bandMut,a:'r'});y=64.5+24};
+ const page=()=>{pdf.page();head()},need=h=>{if(y+h>BOT)page()};
+ const cut=(s,w,z,b)=>{s=String(s);if(pdf.tw(s,z,b)<=w)return s;while(s.length>1&&pdf.tw(s+'…',z,b)>w)s=s.slice(0,-1);return s+'…'};
+ const h2=(t,sub,keep)=>{need(24+(keep||0));pdf.rect(M,y,3,12.5,AC);pdf.text(t.toUpperCase(),M+10,y+10.2,10.5,{b:1,c:INK,sp:1});if(sub)pdf.text(sub,PW-M,y+10.2,7.8,{c:MUT,a:'r'});y+=22};
+ const note=t=>{const words=t.split(' ');let ln='';const out=[];words.forEach(w=>{if(pdf.tw(ln+' '+w,7.6)>CW&&ln){out.push(ln);ln=w}else ln=ln?ln+' '+w:w});if(ln)out.push(ln);need(out.length*10+8);out.forEach(l=>{pdf.text(l,M,y+7,7.6,{c:MUT});y+=10});y+=10};
+ const pic=(im,h,cap)=>{const w=Math.min(CW,h*im.w/im.h);h=w*im.h/im.w;need(h+(cap?16:6));const x=M+(CW-w)/2;pdf.image(im,x,y,w,h);pdf.box(x,y,w,h,LN,.6);y+=h;if(cap){pdf.text(cap,M,y+10,7.4,{c:MUT});y+=12}y+=12};
+ // cols: [{t,w (share of the width),a}]  rows: [{v:[...],tot,chip}]
+ const table=(cols,rows)=>{const rh=15,hh=17,sum=cols.reduce((s,c)=>s+c.w,0);cols.forEach(c=>c.px=c.w/sum*CW);
+  const hd=()=>{pdf.rect(M,y,CW,hh,INK);let x=M;cols.forEach(c=>{pdf.text(c.t.toUpperCase(),c.a==='r'?x+c.px-7:x+7,y+11.2,6.6,{b:1,c:WH,a:c.a,sp:.55});x+=c.px});y+=hh};
+  need(hh+rh*Math.min(rows.length,4)+6);hd();rows.forEach((r,i)=>{if(y+rh>BOT){page();hd()}if(r.tot)pdf.rect(M,y,CW,rh,SOFT2);else if(i%2)pdf.rect(M,y,CW,rh,SOFT);let x=M;
+   cols.forEach((c,k)=>{let tx=c.a==='r'?x+c.px-7:x+7;if(!k&&r.chip){pdf.rect(x+7,y+4.6,6,6,r.chip);tx+=10}pdf.text(cut(r.v[k],c.px-12-(!k&&r.chip?10:0),8.2,r.tot||!k),tx,y+10.4,8.2,{b:r.tot||!k,c:INK,a:c.a});x+=c.px});y+=rh});
+  pdf.line(M,y,PW-M,y,LN,.7);y+=16};
+ const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+ // ---- page 1: overview
+ page();pdf.text('LED screen specification',M,y+16,23,{b:1,c:INK});y+=30;
+ pdf.text(ids.length+' screen'+(ids.length>1?'s':'')+'  ·  '+P.length+' panels  ·  '+f(tot,2)+' m²  ·  P2.9 outdoor LED  ·  '+f(px/1e6,2)+' million pixels',M,y+8,9.4,{c:MUT});y+=24;
+ pic(I.hero,CW*9/16);
+ const stats=[['Screens',String(ids.length),P.length+' panels'],['Screen area',f(tot,2)+' m²','P2.9 · 168 px per 500 mm'],['Weight',th0(kgAll(tot))+' kg','panels and patch cables'],['Pixels',f(px/1e6,2)+' M','across every screen'],
+  ['Max power',th0(tot*WPM)+' W',f(tot*WPM/VOLT,1)+' A at '+VOLT+' V'],['Average power',th0(tot*WAV)+' W',f(tot*WAV/VOLT,1)+' A at '+VOLT+' V'],['Power runs',String(R.pw.length),'max '+AMAX+' A each'],['Data ports',String(R.dt.length),'max 4.5 m² each'],
+  ['Processor',pc.c.n.replace('NovaStar ',''),pc.bad.length?'over capacity':'within capacity'],['Output canvas',L.OW+' × '+L.OH,'pixel map'],['Composition',L.W+' × '+L.H,'Resolume input map'],['Reference',ref,date]];
+ {const g=7,cw=(CW-3*g)/4,ch=45;need(3*(ch+g));stats.forEach((s,i)=>{const x=M+(i%4)*(cw+g),yy=y+Math.floor(i/4)*(ch+g);pdf.rect(x,yy,cw,ch,SOFT);pdf.rect(x,yy,cw,1.6,i===8&&pc.bad.length?[214,54,54]:AC);
+   pdf.text(s[0].toUpperCase(),x+9,yy+13.5,6.3,{b:1,c:MUT,sp:.7});pdf.text(cut(s[1],cw-16,13.5,1),x+9,yy+29,13.5,{b:1,c:INK});pdf.text(cut(s[2],cw-16,7,0),x+9,yy+39,7,{c:MUT})});y+=3*(ch+g)+12}
+ // ---- screens and cabinets
+ h2('Screens','168 × 168 px per 500 mm panel',60);
+ {const rows=ids.map((id,i)=>{const d=D[i];return{v:['Screen '+(i+1),f(d.w,2)+' × '+f(d.h,2)+' m',d.n,f(d.ar,2),d.px+' × '+d.py,f(d.px*d.py/1e6,2),th0(d.ar*KGM)],chip:hex(PM_COL[i%PM_COL.length][0])}});
+  if(ids.length>1)rows.push({v:['Total','',P.length,f(tot,2),'',f(px/1e6,2),th0(tot*KGM)],tot:1});
+  table([{t:'Screen',w:15},{t:'Width × height',w:19},{t:'Panels',w:10,a:'r'},{t:'Area m²',w:12,a:'r'},{t:'Resolution',w:19,a:'r'},{t:'Megapixels',w:13,a:'r'},{t:'Weight kg',w:12,a:'r'}],rows)}
+ h2('Cabinets','35 kg per m², cables and rigging extra',60);
+ {const rows=[];let q=0,kg=0;KEYS.forEach(k=>{const c=used(k);if(!c)return;const T=TY[k],a=T.w*T.h*G*G,over=c-T.s;q+=c;kg+=c*a*KGM;rows.push({v:[T.n,c,f(c*a,2),f(a*KGM,2),f(c*a*KGM,1),over>0?over+' over the fleet':'In fleet']})});
+  rows.push({v:['Total',q,f(tot,2),'',f(kg,1),''],tot:1});
+  table([{t:'Cabinet',w:34},{t:'Qty',w:9,a:'r'},{t:'Area m²',w:12,a:'r'},{t:'kg each',w:12,a:'r'},{t:'kg total',w:12,a:'r'},{t:'Stock',w:21,a:'r'}],rows)}
+ // ---- views
+ h2('Front view','straight on, as the Front button shows it',CW*760/1600);pic(I.front,CW*760/1600);
+ h2('Plan view','from above',CW*620/1600);pic(I.plan,CW*620/1600);
+ // ---- power
+ h2('Power','max '+WPM+' W/m²  ·  average '+WAV+' W/m²  ·  '+VOLT+' V  ·  max '+AMAX+' A per cable',70);
+ {let Wt=0,St=0;const rows=R.pw.map(r=>{const w=Math.round(r.area*WPM),s=r.list.reduce((a,p)=>a+(p.t==='F2'?1:2),0);Wt+=w;St+=s;return{v:['P'+r.n,'Screen '+(no[r.sc]||'?'),r.list.length,f(r.area,2),th0(w),f(w/VOLT,1),th0(r.area*WAV),s],chip:hex(rcol(1,r.n))}});
+  rows.push({v:['Total','',P.length,f(tot,2),th0(Wt),f(Wt/VOLT,1),th0(tot*WAV),St],tot:1});
+  table([{t:'Run',w:11},{t:'Screen',w:15},{t:'Panels',w:10,a:'r'},{t:'Area m²',w:12,a:'r'},{t:'Max W',w:13,a:'r'},{t:'Max A',w:11,a:'r'},{t:'Avg W',w:13,a:'r'},{t:'Sockets',w:11,a:'r'}],rows)}
+ note('Each screen is cabled on its own. Every power cable starts at a blue (in) port at the bottom corner and runs towards the white (out) ports. A cable stays on one row and never climbs to the row above or crosses to another screen.');
+ // ---- data
+ h2('Data','one Ethernet port per run  ·  '+pc.c.n,70);
+ {let Pt=0,Lt=0;const rows=R.dt.map(r=>{const p0=r.list[0],pxs=r.area/.25*168*168;let len=p0.y*G+1;r.list.forEach((p,i)=>{if(i)len+=(Math.abs(p.x-r.list[i-1].x)+Math.abs(p.y-r.list[i-1].y))*G});Pt+=pxs;Lt+=len;
+   return{v:['D'+r.n,'Screen '+(no[r.sc]||'?'),r.list.length,f(r.area,2),th0(pxs),f(len,1)],chip:hex(rcol(0,r.n))}});
+  rows.push({v:['Total','',P.length,f(tot,2),th0(Pt),f(Lt,1)],tot:1});
+  table([{t:'Run',w:11},{t:'Screen',w:17},{t:'Panels',w:12,a:'r'},{t:'Area m²',w:14,a:'r'},{t:'Pixels',w:20,a:'r'},{t:'Cat6 approx m',w:18,a:'r'}],rows)}
+ note(pc.bad.length?'Over capacity for one '+pc.c.n+': '+pc.bad.join('; ')+'.'+(pc.units>1?' It would take '+pc.units+' of these.':''):'Within capacity for one '+pc.c.n+': '+pc.ports+' of '+pc.c.ports+' ports and '+f(pc.px/1e6,2)+' of '+f(pc.c.px/1e6,2)+' million pixels. Data run N goes to Ethernet port N.');
+ h2('Wiring','rear view: power in warm colours, data in cool colours',CW*9/16);pic(I.wire,CW*9/16);
+ // ---- pixel map and Resolume
+ {const h=Math.min(235,CW*I.pm.h/I.pm.w);h2('Pixel map','processor output  ·  '+L.OW+' × '+L.OH+' px  ·  never scaled',h+50+15*L.S.length<BOT-90?h+50+15*L.S.length:h);pic(I.pm,h);
+  table([{t:'Screen',w:18},{t:'Size px',w:22,a:'r'},{t:'Output x, y',w:20,a:'r'},{t:'Resolume input x, y',w:24,a:'r'}],L.S.map(s=>({v:[s.name,s.w+' × '+s.h,s.ox+', '+s.oy,s.x+', '+s.y],chip:hex(PM_COL[s.i%PM_COL.length][0])})))}
+ {const h=Math.min(260,CW*I.im.h/I.im.w);h2('Resolume input map','composition '+L.W+' × '+L.H+' px  ·  orthographic front view',h);pic(I.im,h);
+  note('Each slice is the same pixel size in and out. Gaps between screens are the built gaps at 336 px per metre.'+(L.sym.matched>1?' '+L.sym.matched+' of '+L.sym.total+' screens are mirrored about the centre line.':''))}
+ // ---- share
+ h2('Open this design','',60);
+ {const t='Open in the '+B.n+' Screen Builder',w=pdf.tw(t,9.5,1);need(40);pdf.text(t,M,y+9,9.5,{b:1,c:AC});pdf.line(M,y+11,M+w,y+11,AC,.6);pdf.link(M,y-1,w,14,link);y+=22;
+  pdf.text('SHARE CODE',M,y+7,6.3,{b:1,c:MUT,sp:.7});y+=13;const per=Math.floor(CW/(7*.6));for(let i=0;i<code.length&&i<per*14;i+=per){need(10);pdf.text(code.slice(i,i+per),M,y+7,7,{m:1,c:INK});y+=9.5}}
+ // ---- footers
+ for(let i=0;i<pdf.count;i++)pdf.on(i,()=>{const fy=PH-38;pdf.line(M,fy,PW-M,fy,LN,.7);pdf.text(B.n+'  ·  '+B.url,M,fy+13,7.4,{b:1,c:INK});pdf.link(M,fy+4,pdf.tw(B.n+'  ·  '+B.url,7.4,1),12,'https://'+B.url+'/');
+  pdf.text('Screen Builder '+(window.SBVER||'')+'  ·  '+ref+'  ·  '+date,PW/2,fy+13,7.2,{c:MUT,a:'c'});pdf.text('Page '+(i+1)+' of '+pdf.count,PW-M,fy+13,7.4,{c:MUT,a:'r'})});
+ return{bytes:pdf.build(),ref,pages:pdf.count}}
+window.specPdf=specPdf;
+// ---------- every export as a list of files, so one button and All can share them
+const X={
+ fbx:async()=>buildFbxPackage(),
+ pixel:async()=>{const cv=await pixelMapCanvas();return[{name:B.slug+'-pixel-map-'+cv.width+'x'+cv.height+'.png',data:await pngOf(cv)}]},
+ scr:async()=>scrPack().files,
+ resolume:async()=>(await window.roFiles()).files,
+ spec:async()=>{const s=await specPdf();return[{name:B.slug+'-screen-spec-'+s.ref+'.pdf',data:s.bytes}]}};
+function scrPack(){const d=scrCabs();if(d.ports>255||d.cabs.some(k=>k.x<0||k.y<0||k.x+k.w>65535||k.y+k.h>65535||k.c>65535))throw new Error('the layout is too large for one file');
+ const name=B.slug+'-screen-'+d.W+'x'+d.H+'.scr',txt=[B.n.toUpperCase()+' SCREEN BUILDER  -  NOVASTAR SCREEN FILE','',
+  'IF YOUR ANTIVIRUS WARNS ABOUT THE .SCR FILE, YOU CAN IGNORE IT. IT IS NOT A VIRUS.','',
+  'Why the warning happens',
+  'Windows also uses the .scr ending for screensavers, which are programs. Because of that, an antivirus, a browser or an email service may warn about this file, block it or hide it.',
+  'This file is not a program. It is a NovaStar screen connection file made by the '+B.n+' Screen Builder, and it holds only the cabinet layout: where each cabinet sits and which data port it is on.','',
+  'How to use it',
+  '1. Do not double-click the file. Windows would try to run it as a screensaver, and nothing useful happens.',
+  '2. Open NovaLCT and go to Screen Connection.',
+  '3. Use Load from File and pick '+name+'.',
+  '4. Check the layout on screen, then send it to the hardware.','',
+  'What is in the file',
+  d.cabs.length+' cabinets on '+d.ports+' data port'+(d.ports>1?'s':'')+'. Output area '+d.W+' x '+d.H+' px.',
+  'Every cabinet is at its Pixel map position, and data run N is on Ethernet port N.','',
+  'If the file was removed',
+  'If your antivirus deleted or quarantined it, restore it from the quarantine list or mark it as allowed, or export it again from the builder.',''].join('\r\n');
+ return{d,name,files:[{name,data:scrFile(d.cabs,d.W,d.H)},{name:'readme.txt',data:new TextEncoder().encode(txt)}]}}
+function exportSCRzip(){const k=scrPack(),d=k.d;dl(zipStore(k.files),k.name.replace(/\.scr$/,'-scr.zip'));
+ toast('SCR exported as a zip · '+d.cabs.length+' cabinets on '+d.ports+' port'+(d.ports>1?'s':'')+(d.ports>window.SBPROC.ports?' · more ports than one '+window.SBPROC.n.replace('NovaStar ','')+' has':''))}
+// the Share code page: one self-contained HTML file in the colours, font and logo of the builder it came from
+function shareHtml(code,ref,miss){const cs=getComputedStyle(document.documentElement),v=k=>cs.getPropertyValue(k).trim(),ff=getComputedStyle(document.body).fontFamily,im=document.querySelector(B.logo),
+  e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),link=pubLink(code),view=link.slice(0,link.length-code.length)+'view='+code,
+  ids=Object.keys(SC).filter(id=>P.some(p=>p.sc==id)),tot=P.reduce((a,p)=>a+area(p),0),date=new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'});
+ const ic='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+ const card=(n,t,sub,body)=>'<section><div class="n">'+n+'</div><div class="b"><h2>'+t+'</h2>'+(sub?'<p>'+sub+'</p>':'')+body+'</div></section>';
+ const field=(id,val,go)=>'<div class="f"><code id="'+id+'">'+e(val)+'</code><button data-c="'+id+'">'+ic+'<span>Copy</span></button>'+(go?'<a class="go" href="'+e(val)+'" target="_blank" rel="noopener">'+go+'</a>':'')+'</div>';
+ return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>'+e(B.n)+' screen design '+e(ref)+'</title><style>'+
+  ':root{--bg:'+v('--bg')+';--pn:'+v('--pn')+';--ln:'+v('--ln')+';--ac:'+v('--gold')+';--hd:'+v('--cream')+';--tx:'+v('--tx')+';--mut:'+v('--mut')+';--on:#1a1006;color-scheme:'+(v('color-scheme')||'light dark')+'}'+
+  '*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 '+ff.replace(/"/g,"'")+'}'+
+  '.w{max-width:760px;margin:0 auto;padding:36px 22px 60px}header{display:flex;align-items:center;gap:14px;padding-bottom:22px;border-bottom:1px solid var(--ln)}header img{display:block;height:'+(B.word?'46px;border-radius:13px':'34px')+'}header b{font-size:17px;letter-spacing:.22em;color:var(--hd)}header span{margin-left:auto;text-align:right;font-size:12px;color:var(--mut);line-height:1.4}header span i{display:block;font-style:normal;font-weight:700;letter-spacing:.14em;color:var(--hd)}'+
+  'h1{margin:30px 0 6px;font-size:30px;line-height:1.15;color:var(--hd);letter-spacing:-.01em}.lead{margin:0 0 8px;color:var(--mut)}.st{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}.st div{padding:8px 14px;border:1px solid var(--ln);border-radius:999px;font-size:13px;background:var(--pn)}.st b{color:var(--hd)}'+
+  'section{display:grid;grid-template-columns:38px minmax(0,1fr);gap:16px;padding:20px;margin:0 0 14px;background:var(--pn);border:1px solid var(--ln);border-radius:16px}.n{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:16px;background:var(--ac);color:var(--on)}'+
+  'h2{margin:1px 0 4px;font-size:18px;color:var(--hd)}p{margin:0 0 12px}.f{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}code{flex:1 1 260px;min-width:0;padding:11px 13px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--hd);font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;max-height:132px;overflow:auto}'+
+  'button,.go{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ln);background:transparent;color:var(--hd);font:inherit;font-weight:650;font-size:14px;text-decoration:none;cursor:pointer;transition:border-color .15s,filter .15s}button:hover{border-color:var(--ac)}button.ok{border-color:var(--ac)}.go{background:var(--ac);border-color:var(--ac);color:var(--on)}.go:hover{filter:brightness(1.1)}'+
+  'svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}ol,ul{margin:0;padding-left:20px}li{margin:0 0 5px}li b,p b{color:var(--hd)}.x{margin-top:26px;padding-top:18px;border-top:1px solid var(--ln);font-size:13px;color:var(--mut)}.x a{color:var(--hd)}'+
+  '@media(max-width:560px){section{grid-template-columns:1fr}h1{font-size:25px}header span{display:none}}</style></head><body><div class="w">'+
+  '<header>'+(im&&im.src?'<img src="'+im.src+'" alt="'+e(B.n)+'">':'')+(B.word||!(im&&im.src)?'<b>'+e(B.word||B.n.toUpperCase())+'</b>':'')+'<span><i>'+e(ref)+'</i>'+e(date)+'</span></header>'+
+  '<h1>Your LED screen design</h1><p class="lead">Everything you need to open this design again, or to send it to someone else.</p>'+
+  '<div class="st"><div><b>'+ids.length+'</b> screen'+(ids.length>1?'s':'')+'</div><div><b>'+P.length+'</b> panels</div><div><b>'+tot.toFixed(2)+'</b> m²</div><div>Reference <b>'+e(ref)+'</b></div></div>'+
+  card(1,'Open the design','This link opens the '+e(B.n)+' Screen Builder with this design loaded and ready to change.',field('l1',link,'Open'))+
+  card(2,'Client view','The same design with no editing tools. Use this link when you only want someone to look at it.',field('l2',view,'Open'))+
+  card(3,'Share code','The design itself, as text. It works even if a link gets cut off or broken by an email or chat app.',field('c1',code,'')+'<ol style="margin-top:14px"><li>Open the Screen Builder.</li><li>Click <b>Share</b>.</li><li>Paste the code into <b>Share code</b>.</li><li>Click <b>Load</b>.</li></ol>')+
+  card(4,'Good to know','','<ul><li>The link and the code <b>are</b> the design. Nothing is stored on a server, so keep this file.</li><li>Anyone with the link or the code can open the design and make their own changes. Yours stays as it is.</li><li>If you change the design, the link and code change too. Export again to get new ones.</li></ul>')+
+  (miss&&miss.length?'<p class="x">Left out of this pack: '+e(miss.join('; '))+'</p>':'')+
+  '<p class="x">Made with the <a href="https://'+e(B.url)+'/" target="_blank" rel="noopener">'+e(B.n)+'</a> Screen Builder '+e(window.SBVER||'')+'  ·  '+e(date)+'</p></div>'+
+  '<script>document.querySelectorAll("button[data-c]").forEach(function(b){b.onclick=function(){var t=document.getElementById(b.getAttribute("data-c")).textContent,l=b.lastChild,done=function(){b.classList.add("ok");l.textContent="Copied";setTimeout(function(){b.classList.remove("ok");l.textContent="Copy"},1600)};'+
+  'function old(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(x){}a.remove()}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,old);else old()}})<\/script></body></html>'}
+window.shareHtml=shareHtml;
+const DIRS=[['fbx','FBX'],['pixel','Pixel map'],['scr','SCR'],['resolume','Resolume'],['spec','Spec']];
+const paint=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));
+async function busy(btn,label,fn){if(!P.length)return toast('Add some panels first');if(btn.classList.contains('busy'))return;btn.classList.add('busy');toast(label);await paint();
+ try{await fn()}catch(e){toast('Export failed: '+e.message)}finally{btn.classList.remove('busy')}}
+async function exportSpec(){const s=await specPdf();dl(new Blob([s.bytes],{type:'application/pdf'}),B.slug+'-screen-spec-'+s.ref+'.pdf');toast('Spec exported · '+s.pages+' pages · '+s.ref)}
+async function exportAll(){const files=[],miss=[],code=encode(),ref=B.tag+'-'+refOf(code),enc=new TextEncoder();
+ for(const[k,dir]of DIRS){try{(await X[k]()).forEach(f=>files.push({name:dir+'/'+f.name,data:f.data}))}catch(e){miss.push(dir+' ('+e.message+')')}await paint()}
+ files.push({name:'Share code/'+B.slug+'-share-code-'+ref+'.html',data:enc.encode(shareHtml(code,ref,miss))});
+ dl(zipStore(files),B.slug+'-screen-pack-'+ref+'.zip');toast(miss.length?'Pack exported without '+miss.map(m=>m.split(' (')[0]).join(', '):'Pack exported · '+files.length+' files · '+ref)}
+window.exportSpec=exportSpec;window.exportAll=exportAll;window.SBX=X;
+(function(){const a=$('#exspec'),b=$('#exall');if(a)a.onclick=()=>busy(a,'Building the Spec PDF…',exportSpec);if(b)b.onclick=()=>busy(b,'Building every export…',exportAll);
+ const c=$('#exs');if(c)c.onclick=()=>{if(!P.length)return toast('Add some panels first');try{exportSCRzip()}catch(e){toast('SCR export failed: '+e.message)}}})();
+})();
 </script></body></html>
