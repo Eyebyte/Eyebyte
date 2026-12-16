@@ -119,6 +119,28 @@ section.grp{padding-top:34px}
 .nv{grid-column:2/4;font-size:14px;background:light-dark(#eef1fd,#1a2033);border-left:3px solid var(--cob);padding:6px 10px;border-radius:0 8px 8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .nv:empty,.nw.open+.nv{display:none}
 .by{font-size:12px;color:var(--ok);font-weight:600}
+.added{font-size:12px;color:var(--cob);font-weight:600}
+.rm{border:0;background:none;color:var(--dim);font:600 12px Manrope,sans-serif;min-height:32px;padding:0 4px;cursor:pointer;text-decoration:underline}
+.rm.sure{color:var(--rust)}
+.add{padding:10px 4px 4px}
+.ab{border:1.5px dashed var(--line);background:none;color:var(--ink);border-radius:10px;font:700 14px Manrope,sans-serif;min-height:44px;padding:0 16px;cursor:pointer;width:100%;text-align:left}
+.ab:hover{border-color:var(--rust);color:var(--rust)}
+.af{display:grid;gap:8px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
+.af input,.af select{font:16px Manrope,sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.af .row{display:flex;flex-wrap:wrap;gap:8px}
+.af .row select{flex:1;min-width:10em}
+.go{background:var(--rust);color:#fff;border:0;border-radius:8px;font:700 15px Manrope,sans-serif;min-height:44px;padding:0 18px;cursor:pointer}
+.no{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;font:600 15px Manrope,sans-serif;min-height:44px;padding:0 14px;cursor:pointer}
+.af .msg{font-size:13px;color:var(--rust)}
+.ab:focus-visible,.go:focus-visible,.no:focus-visible,.rm:focus-visible,.af input:focus-visible,.af select:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+#hello{position:fixed;inset:0;z-index:50;background:rgba(5,6,9,.82);display:grid;place-items:center;padding:18px}
+#hello[hidden]{display:none}
+#hello form{background:#0b0d12;color:#eceae6;border:1px solid #2a303b;border-top:4px solid var(--rust);border-radius:14px;padding:26px 22px;width:min(100%,420px);display:grid;gap:12px}
+#hello h2{font-size:40px}#hello h2 span{color:var(--rust)}
+#hello p{margin:0;color:#aab0ba;font-size:15px}
+#hello input{font:18px Manrope,sans-serif;min-height:50px;padding:0 14px;border-radius:10px;border:1px solid #2a303b;background:#141820;color:#fff}
+#hello input:focus-visible{outline:3px solid #6f8cff;outline-offset:2px}
+#hello .go{min-height:50px;font-size:17px}
 .tag{font:500 11px/1 "JetBrains Mono",monospace;padding:5px 7px;border-radius:6px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
 .tag.build{color:#b8860b;border-color:currentColor}.tag.night{color:var(--rust);border-color:currentColor}.tag.cap{color:var(--cob);border-color:currentColor}
 .plain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 10px;margin-bottom:16px}
@@ -128,6 +150,7 @@ section.grp{padding-top:34px}
 footer{color:var(--dim);font-size:13px;padding:20px 0 50px}
 </style>
 <main class="w" id="app"></main>
+<div id="hello" hidden><form id="helloF"><h2>First Light <span>shot list</span></h2><p>What's your name? It shows next to the shots you tick and the shots you add.</p><input id="helloN" maxlength="40" autocomplete="name" placeholder="Your name" aria-label="Your name" required><button class="go" type="submit">Start</button></form></div>
 <footer class="w">Ticks and notes save as soon as you make them and are shared with everyone who opens this page; it refreshes every few seconds. Video specs under each mockup are suggested defaults. Check the exact size in each site's code before export.</footer>
 
 <script>
@@ -268,7 +291,8 @@ const L=[
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TN={build:'Build',day:'Day',night:'First Light',cap:'Screen capture'};
-const task=(id,[t,d,w])=>`<li class="tk" data-id="${id}" data-w="${w}"><input type="checkbox" id="c-${id}" aria-label="${esc(t)}"><label for="c-${id}"><div class="t">${esc(t)}</div>${d?`<div class="d">${esc(d)}</div>`:''}<div class="by"></div></label><div class="side"><span class="tag ${w}">${TN[w]}</span><button type="button" class="nb" aria-expanded="false">Add note</button></div><div class="nw"><textarea id="n-${id}" maxlength="2000" aria-label="Note for ${esc(t)}" placeholder="Card, clip numbers, what's missing, who has it…"></textarea><div class="nst"></div></div><div class="nv"></div></li>`;
+const task=(id,[t,d,w],x)=>`<li class="tk" data-id="${id}" data-w="${w}"${x?' data-x="1"':''}><input type="checkbox" id="c-${id}" aria-label="${esc(t)}"><label for="c-${id}"><div class="t">${esc(t)}</div>${d?`<div class="d">${esc(d)}</div>`:''}${x?`<div class="added">Added${x.by?' by '+esc(x.by):''}</div>`:''}<div class="by"></div></label><div class="side"><span class="tag ${w}">${TN[w]}</span><button type="button" class="nb" aria-expanded="false">Add note</button>${x?'<button type="button" class="rm">Remove</button>':''}</div><div class="nw"><textarea id="n-${id}" maxlength="2000" aria-label="Note for ${esc(t)}" placeholder="Card, clip numbers, what's missing, who has it…"></textarea><div class="nst"></div></div><div class="nv"></div></li>`;
+const addBox=g=>`<div class="add"><button type="button" class="ab" data-g="${g}">+ Add a shot</button><form class="af" data-g="${g}" hidden><input name="title" maxlength="200" placeholder="Shot (e.g. Drone pull-out over the wall)" aria-label="Shot" required><input name="detail" maxlength="1000" placeholder="Details (optional)" aria-label="Details"><div class="row"><select name="wh" aria-label="When"><option value="build">Build days</option><option value="day" selected>Day shoot</option><option value="night">First Light night</option><option value="cap">Screen capture</option></select><button class="go" type="submit">Add shot</button><button class="no" type="button">Cancel</button></div><div class="msg"></div></form></div>`;
 const mock=s=>`<div class="mock" style="aspect-ratio:${s.ratio};border-radius:${s.rad}px;max-width:${s.ratio==='4/5'?'300px':s.ratio==='1/1'?'360px':'100%'}"><div class="safe"></div><div class="x"></div><div class="lab">${esc(s.lab)}</div>${s.badges.length?'<div class="no"></div>':''}${s.badges.map(([p,t])=>`<span class="bd ${p}">${esc(t)}</span>`).join('')}</div>`;
 
 let html='';
@@ -276,12 +300,12 @@ for(const g of S){
  html+=`<section class="grp" id="${g.id}"><div class="gh"><h2>${esc(g.title)}</h2><span class="c">${esc(g.sub)}</span><a href="${g.link}">${esc(g.linkT)} ↗</a></div>`;
  if(g.intro)html+=`<div class="plain"><div class="shot" style="padding:12px 0"><img src="img/${g.intro.img}.webp" alt="" loading="lazy"><div class="cap">${esc(g.intro.cap)}</div></div></div>`;
  for(const s of g.slots){
-  html+=`<article class="slot" data-slot><div><h3>${esc(s.h)}</h3><div class="where">${esc(s.where)}</div><ul class="tasks">${s.tasks.map((t,i)=>task(s.id+'-'+i,t)).join('')}</ul></div><div class="vis"><div class="shot"><img src="img/${s.img}.webp" alt="Current website section" loading="lazy"><div class="cap">Where it goes, as the site looks now · <a href="${g.link}">open the site ↗</a></div></div>${mock(s)}<div class="spec"><b>Framing mockup.</b> Dashed line is the safe zone; the hatched strip holds the site's labels. ${esc(s.spec)}</div></div></article>`;
+  html+=`<article class="slot" data-slot><div><h3>${esc(s.h)}</h3><div class="where">${esc(s.where)}</div><ul class="tasks" data-g="${s.id}">${s.tasks.map((t,i)=>task(s.id+'-'+i,t)).join('')}</ul>${addBox(s.id)}</div><div class="vis"><div class="shot"><img src="img/${s.img}.webp" alt="Current website section" loading="lazy"><div class="cap">Where it goes, as the site looks now · <a href="${g.link}">open the site ↗</a></div></div>${mock(s)}<div class="spec"><b>Framing mockup.</b> Dashed line is the safe zone; the hatched strip holds the site's labels. ${esc(s.spec)}</div></div></article>`;
  }
  html+='</section>';
 }
 for(const g of L){
- html+=`<section class="grp" id="${g.id}"><div class="gh"><h2>${esc(g.title)}</h2><span class="c">${esc(g.sub)}</span></div><div class="plain" data-slot><ul class="tasks">${g.items.map((t,i)=>task(g.id+'-'+i,t)).join('')}</ul></div></section>`;
+ html+=`<section class="grp" id="${g.id}"><div class="gh"><h2>${esc(g.title)}</h2><span class="c">${esc(g.sub)}</span></div><div class="plain" data-slot><ul class="tasks" data-g="${g.id}">${g.items.map((t,i)=>task(g.id+'-'+i,t)).join('')}</ul>${addBox(g.id)}</div></section>`;
 }
 const app=document.getElementById('app');app.innerHTML=html;
 document.getElementById('jump').innerHTML=[...S,...L].map(g=>`<a href="#${g.id}">${esc(g.title.split(':')[0])}</a>`).join('');
@@ -289,12 +313,16 @@ document.getElementById('jump').innerHTML=[...S,...L].map(g=>`<a href="#${g.id}"
 const API='https://firstlight.grouphug.workers.dev/api/shots';
 const LS='fl-shots';
 const st={};// id -> {done,note,by}
-const boxes=[...app.querySelectorAll('.tk')];
-const byId={};for(const li of boxes)byId[li.dataset.id]=li;
+const all=()=>[...app.querySelectorAll('.tk')];
+const TB=API.replace('/shots','/tasks');
 const sync=document.getElementById('sync');
 const who=document.getElementById('who');
 try{who.value=localStorage.getItem('fl-who')||''}catch(e){}
-who.addEventListener('change',()=>{try{localStorage.setItem('fl-who',who.value.trim())}catch(e){}});
+const saveWho=v=>{who.value=v;try{localStorage.setItem('fl-who',v)}catch(e){}};
+who.addEventListener('change',()=>saveWho(who.value.trim()));
+const hello=document.getElementById('hello');
+if(!who.value.trim()){hello.hidden=false;setTimeout(()=>document.getElementById('helloN').focus(),50)}
+document.getElementById('helloF').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('helloN').value.trim();if(!v)return;saveWho(v);hello.hidden=true});
 let filt='all';
 const ago=t=>{if(!t)return'';const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':new Date(t).toLocaleDateString('en-AU',{day:'numeric',month:'short'})};
 function paintRow(li){
@@ -310,6 +338,7 @@ function paintRow(li){
 }
 function paint(){
  let n=0;
+ const boxes=all();
  for(const li of boxes){paintRow(li);const on=li.classList.contains('done');if(on)n++;
   const show=filt==='all'||(filt==='open'?!on:li.dataset.w===filt);li.classList.toggle('hide',!show)}
  for(const b of app.querySelectorAll('[data-slot]'))b.classList.toggle('hide',!b.querySelector('.tk:not(.hide)'));
@@ -354,13 +383,50 @@ app.addEventListener('input',e=>{
 });
 app.addEventListener('focusout',e=>{if(e.target.tagName==='TEXTAREA')saveNote(e.target.closest('.tk'))});
 
+const known={};// custom task id -> true
+function placeTask(t){
+ if(known[t.id])return;known[t.id]=1;
+ const ul=app.querySelector(`ul.tasks[data-g="${CSS.escape(t.grp)}"]`);if(!ul)return;
+ ul.insertAdjacentHTML('beforeend',task(t.id,[t.title,t.detail,TN[t.wh]?t.wh:'day'],{by:t.by}));
+}
+function syncTasks(list){
+ const ids=new Set(list.map(t=>t.id));
+ for(const li of app.querySelectorAll('.tk[data-x]'))if(!ids.has(li.dataset.id)){delete known[li.dataset.id];li.remove()}
+ for(const t of list)placeTask(t);
+}
+app.addEventListener('click',e=>{
+ const ab=e.target.closest('.ab');
+ if(ab){const f=ab.nextElementSibling;ab.hidden=true;f.hidden=false;f.elements.title.focus();return}
+ const no=e.target.closest('.no');
+ if(no){const f=no.closest('.af');f.reset();f.querySelector('.msg').textContent='';f.hidden=true;f.previousElementSibling.hidden=false;return}
+ const rm=e.target.closest('.rm');
+ if(rm){
+  if(!rm.classList.contains('sure')){rm.classList.add('sure');rm.textContent='Tap again to remove';setTimeout(()=>{rm.classList.remove('sure');rm.textContent='Remove'},3000);return}
+  const li=rm.closest('.tk'),id=li.dataset.id;rm.textContent='Removing…';
+  fetch(TB+'?id='+encodeURIComponent(id),{method:'DELETE'}).then(r=>{if(!r.ok)throw 0;delete known[id];delete st[id];li.remove();paint();status('Removed · shared with the team')}).catch(()=>{rm.textContent='Not removed — try again';status('Not saved — check signal',true)});
+ }
+});
+app.addEventListener('submit',async e=>{
+ const f=e.target.closest('.af');if(!f)return;e.preventDefault();
+ const title=f.elements.title.value.trim();if(!title){f.elements.title.focus();return}
+ const btn=f.querySelector('.go'),msg=f.querySelector('.msg');btn.disabled=true;msg.textContent='';
+ try{
+  if(!API)throw new Error('offline');
+  const r=await fetch(TB,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({grp:f.dataset.g,title,detail:f.elements.detail.value.trim(),wh:f.elements.wh.value,by:who.value.trim()})});
+  if(!r.ok)throw new Error(r.status);
+  const {task:t}=await r.json();placeTask(t);paint();
+  f.reset();f.hidden=true;f.previousElementSibling.hidden=false;status('Shot added · shared with the team');
+ }catch(x){msg.textContent='Not added — check signal and try again.'}
+ btn.disabled=false;
+});
+
 let busy=false;
 async function pull(){
  if(!API){try{Object.assign(st,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}paint();status('Saving on this device only',true);return}
  if(busy||document.hidden)return;busy=true;
  try{
   const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw new Error(r.status);
-  const {rows}=await r.json();
+  const {rows,tasks}=await r.json();if(tasks)syncTasks(tasks);
   for(const k in st)delete st[k];
   for(const row of rows)st[row.id]={done:!!row.done,note:row.note||'',by:row.by||'',at:row.at};
   paint();status('Live · shared with the team');
