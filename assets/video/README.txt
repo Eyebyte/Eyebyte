@@ -1,11 +1,10 @@
-EYE BYTE PROMOTIONAL VIDEO LOOPS
+EYEBYTE VIDEO LOOPS
+===================
 
-Place these exact MP4 files in this folder (filenames are case-sensitive on many hosts):
-- performance.mp4 — “Read the room. Move the crowd.”
-- hardware.mp4 — “More than a rectangle.”
-- content.mp4 — “Built to hit different.”
+Place these supplied MP4s in this folder:
+- performance.mp4 (1440 x 1800) — Read the room. Move the crowd.
+- hardware.mp4 (1440 x 1800) — More than a rectangle.
+- content.mp4 (1440 x 1800) — Built to hit different.
 
-Expected dimensions: 1440 x 1800 (4:5 portrait).
-Recommended web encoding: MP4 container, H.264/AVC video, 8-bit yuv420p, AAC-free/silent track, moov atom at the beginning (“fast start”), 25/30 fps, sensible web bitrate. Muted autoplay + loop + playsinline are configured in index.html.
-
-IMPORTANT: This folder does not contain the MP4 binaries in this supplied package. Add the real files here before running/deploying the website. If only the first frame appears, check browser DevTools > Network for a 200/206 response for each MP4 and Console for [Eyebyte video] errors. Confirm the requested URL resolves to the file instead of a 404/HTML page. The website now logs media error codes and loading state.
+The website references assets/video/ (singular video), exactly as shown above.
+Recommended web encode: MP4 / H.264 AVC / 8-bit yuv420p / 25 or 30 fps / no audio / Fast Start. These 3 cards are set to autoplay muted and loop continuously on load. Optimize the bitrates for web delivery and test in Chrome, Safari, Firefox and Edge after upload.

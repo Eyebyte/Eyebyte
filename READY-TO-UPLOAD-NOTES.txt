@@ -1,0 +1,19 @@
+EYEBYTE.TV UPLOAD NOTES (16 Dec 2026)
+
+Upload the CONTENTS of the READY-TO-UPLOAD folder. Your original files in E:\Eyebyte\www are untouched.
+
+SELECTED WORK SECTION (hidden until you switch it on)
+1. Preview it: open index.html?work=preview
+2. In index.html, search for "SELECTED WORK". Each tile has an event name, Year, Role and Screen.
+   Replace every PLACEHOLDER, and the one-line intro under the heading.
+3. Replace the photos in assets/images/work (work-01.jpg to work-06.jpg, 1200 x 900).
+4. For a video on a tile, put the YouTube video ID in data-youtube="". Leave it empty for photo only.
+5. When done, change <body ... data-work-section="draft"> to "live". The section and its
+   "Selected work" menu link then appear.
+
+LED HARDWARE VIDEO
+Save the new video as assets/video/led-reel.mp4 (16:9, muted loop). It replaces the YouTube
+video automatically. Until that file exists the YouTube video keeps playing.
+
+VIDEOS
+Hero 720 x 720, service cards 640 x 800, 30 fps, no audio. 65 MB down to 12.6 MB in total.
