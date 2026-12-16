@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://eyebyte.tv/sitemap.xml
+
+Disallow: /firstlight/

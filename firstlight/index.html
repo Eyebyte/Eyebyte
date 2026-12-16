@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First Light shot list</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Manrope:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ee,#0b0d12);--card:light-dark(#fff,#141820);--line:light-dark(#dcd8d2,#252b36);--ink:light-dark(#14161b,#eceae6);--dim:light-dark(#5c6068,#9aa0aa);--rust:#c8582a;--cob:light-dark(#2a4fd6,#6f8cff);--ok:light-dark(#1d7a46,#4fd18b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0;text-transform:uppercase}
+a{color:var(--cob)}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+.mono{font:500 13px/1.4 "JetBrains Mono",monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0b0d12;color:#eceae6;padding:40px 0 28px;border-bottom:4px solid var(--rust)}
+header h1{font-size:clamp(44px,8vw,84px)}
+header h1 span{color:var(--rust)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;color:#aab0ba}
+.meta b{color:#fff;font-weight:700}
+.rules{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.rules div{border:1px solid #2a303b;border-radius:10px;padding:12px 14px;font-size:14px;color:#c9ced6}
+.rules b{color:#fff;display:block;font-size:15px;margin-bottom:2px}
+</style>
+<header><div class="w">
+<h1>First Light <span>shot list</span></h1>
+<div class="meta"><span><b>Shoot</b> 21–23 Dec 2026, 8am–8pm (cameras arrive late on the 21st)</span><span><b>First Light night</b> 23 Dec, 6–9pm</span><span><b>Crew</b> Bounce Live + Eyebyte</span></div>
+<div class="rules">
+<div><b>Shoot 4K, frame wide</b>Every website slot below is cropped to 1:1 or 16:9, and the social posts go to 4:5 or 9:16. Leave room around the subject so all of them can come from one take.</div>
+<div><b>No seams on the wall</b>Calibrate and check the screen before every hero shot. No gaps, dead modules or uneven colour between cabinets in frame.</div>
+<div><b>Right shirt for the brand</b>Screensmith footage: crew in plain show blacks with no Eyebyte branding. Eyebyte footage: Eyebyte tees. Group Hug footage: no Screensmith or Eyebyte branding.</div>
+<div><b>Words matter</b>Group Hug is a <i>social collage</i>. Never call it a social wall, on camera or in captions.</div>
+</div>
+</div></header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-block:10px}
+.f{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:0 14px;min-height:40px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.f[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.f:focus-visible,.tk input:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:700}
+.bar{width:140px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--rust);transition:width .3s}
+#sync{font-size:12px;color:var(--dim);font-weight:600}
+.jump{display:flex;gap:14px;overflow-x:auto;padding:0 18px 10px;max-width:1240px;margin:0 auto;font-size:14px;white-space:nowrap}
+.jump a{flex:none;color:var(--dim);text-decoration:none;font-weight:600}
+.jump a:hover{color:var(--ink)}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--dim)}
+.who input{font:16px Manrope,sans-serif;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:15em}
+.who input:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+#sync.err{color:var(--rust)}
+@media(max-width:700px){nav{position:static}.prog{margin-left:0;width:100%}.bar{flex:1}.who{width:100%}.who input{flex:1;width:auto}}
+</style>
+<nav>
+<div class="w" id="filters">
+<button class="f" data-w="all" aria-pressed="true">All</button>
+<button class="f" data-w="build">Build days</button>
+<button class="f" data-w="day">Day shoot</button>
+<button class="f" data-w="night">First Light night</button>
+<button class="f" data-w="cap">Screen capture</button>
+<button class="f" data-w="open">Not done</button>
+<label class="who">Your name <input id="who" maxlength="40" placeholder="So the crew knows who ticked it" autocomplete="name"></label>
+<div class="prog"><span id="pc">0 / 0</span><div class="bar"><i id="pb"></i></div><span id="sync">Connecting…</span></div>
+</div>
+<div class="jump" id="jump"></div>
+</nav>
+
+<style>
+main{padding:10px 0 60px}
+section.grp{padding-top:34px}
+.gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
+.gh h2{font-size:clamp(32px,5vw,46px)}
+.gh .c{color:var(--dim);font-weight:700}
+.gh a{margin-left:auto;font-weight:700}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+.slot h3{font-size:28px;margin-bottom:6px}
+.slot .where{color:var(--dim);font-size:14px;margin-bottom:10px}
+.vis{display:grid;gap:10px;align-content:start}
+.shot img{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}
+.cap{font-size:12px;color:var(--dim);margin-top:4px}
+.mock{position:relative;margin:0 auto;width:100%;background:radial-gradient(circle at 50% 45%,#2b3550,#0b0d12 70%);color:#fff;overflow:hidden}
+.mock .safe{position:absolute;inset:8%;border:1.5px dashed rgba(255,255,255,.45)}
+.mock .x{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);border:1.5px solid rgba(255,255,255,.6);border-radius:50%}
+.mock .bd{position:absolute;bottom:4%;font:600 10px/1 "JetBrains Mono",monospace;padding:6px 9px;border-radius:99px;background:#fff;color:#111;white-space:nowrap}
+.mock .bd.r{right:3%;background:#111;color:#fff;border:1px solid #444}.mock .bd.l{left:3%}
+.mock .bd.tl{top:4%;bottom:auto;left:3%}
+.mock .lab{position:absolute;left:50%;top:calc(50% + 22px);transform:translateX(-50%);font:600 11px/1.3 "JetBrains Mono",monospace;text-align:center;opacity:.85;width:80%}
+.mock .no{position:absolute;left:0;right:0;bottom:0;height:16%;background:repeating-linear-gradient(135deg,rgba(255,80,40,.28) 0 6px,transparent 6px 12px)}
+.spec{font-size:13px;color:var(--dim)}
+.spec b{color:var(--ink)}
+@media(max-width:820px){.slot{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tk{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 4px;border-bottom:1px solid var(--line)}
+.tk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--rust);cursor:pointer}
+.tk .t{font-weight:700}
+.tk .d{font-size:14px;color:var(--dim)}
+.tk.done .t{text-decoration:line-through;color:var(--dim)}
+.tk .side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.nb{border:1px solid var(--line);background:var(--card);color:var(--dim);border-radius:8px;font:600 12px Manrope,sans-serif;min-height:32px;padding:0 10px;cursor:pointer;white-space:nowrap}
+.nb.has{color:var(--ink);border-color:var(--cob)}
+.nb:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+.nw{grid-column:2/4;display:none}
+.nw.open{display:block}
+.nw textarea{width:100%;min-height:64px;font:16px/1.45 Manrope,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.nw textarea:focus-visible{outline:3px solid var(--cob);outline-offset:1px}
+.nst{font-size:12px;color:var(--dim);margin-top:2px}
+.nv{grid-column:2/4;font-size:14px;background:light-dark(#eef1fd,#1a2033);border-left:3px solid var(--cob);padding:6px 10px;border-radius:0 8px 8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.nv:empty,.nw.open+.nv{display:none}
+.by{font-size:12px;color:var(--ok);font-weight:600}
+.tag{font:500 11px/1 "JetBrains Mono",monospace;padding:5px 7px;border-radius:6px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.tag.build{color:#b8860b;border-color:currentColor}.tag.night{color:var(--rust);border-color:currentColor}.tag.cap{color:var(--cob);border-color:currentColor}
+.plain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 10px;margin-bottom:16px}
+.plain h3{font-size:24px;padding:10px 0 4px}
+.plain .where{color:var(--dim);font-size:14px}
+.hide{display:none!important}
+footer{color:var(--dim);font-size:13px;padding:20px 0 50px}
+</style>
+<main class="w" id="app"></main>
+<footer class="w">Ticks and notes save as soon as you make them. Video specs under each mockup are suggested defaults. Check the exact size in each site's code before export.</footer>
+
+<script>
+{
+const S=[
+{id:'eb',title:'Eyebyte website',sub:'Rust and cobalt · festival focus',link:'https://eyebyte.tv',linkT:'eyebyte.tv',slots:[
+ {id:'eb-hero',h:'Hero loop: rework',where:'Home page hero beside "Live visuals. Built to impress." The current clip (a DJ close-up) needs work.',img:'eb-hero',ratio:'1/1',rad:0,badges:[],lab:'operator + wall',spec:'1:1 · 1080×1080 min · 8–12 s seamless loop · no audio · nothing burnt in',tasks:[
+  ['Wide: operator at Resolume in front of the new wall','Eyebyte tee, engines running full brightness, face lit by the screen. Hold still for 15 s so it loops.','day'],
+  ['Push-in from behind the operator','Hands on the controller, wall filling the background. Slow and steady.','day'],
+  ['Reverse: the screen reflected on the operator\'s face','Tight but not macro. The colour on the face changes with the content.','day']]},
+ {id:'eb-hw',h:'Hardware section',where:'"03 / Eyebyte Hardware: Peak image quality. Zero shortcuts." The video sits left of the spec tiles.',img:'eb-hardware',ratio:'16/9',rad:0,badges:[],lab:'hardware edit',spec:'16:9 · 1920×1080 · 10–20 s loop · no audio',tasks:[
+  ['Hardware hero: full system lit, slow dolly','The whole fleet built as one show screen, Eyebyte content, no seams.','day'],
+  ['Flex curve detail','Track along a curved run so the bend reads as one smooth surface.','day'],
+  ['Crew rigging a flown section','Flybars, chain motors and crew in Eyebyte tees.','build'],
+  ['IP65 detail (pull from the water tests)','The rear sealed and wet, panels running. Cut from the water test footage.','day']]}
+]},
+{id:'ss',title:'Screensmith website',sub:'Steel and white · corporate · crew in plain blacks',link:'https://screensmith.com.au',linkT:'screensmith.com.au',intro:{img:'ss-screens',cap:'"The screens / One fleet. Any shape." The four slots below sit under this heading. Each one now shows a 3D render. Shoot the real version.'},slots:[
+ {id:'ss-curve',h:'01 · Curve',where:'"Curves that wrap the room." Replace the NOVA render with the real build.',img:'ss-curve',ratio:'1/1',rad:28,badges:[['l','01 · Curve'],['r','Flex × 120 · 10 × 3 m · 120° sweep']],lab:'concave 120° sweep',spec:'1:1 · 1080×1080 · rounded corners on site · keep the bottom 16% clear for badges',tasks:[
+  ['Build 10 × 3 m concave flex wall, 120° sweep','120 flex cabinets is all 30 m² of flex, so it can\'t stand at the same time as the S-wave. Schedule them separately.','build'],
+  ['Hero: centred, low, slow push towards the curve','Corporate launch content (NOVA style). A plinth or product centre stage is a bonus.','day'],
+  ['Side angle that shows the sweep','From one end, so the bend reads as a continuous picture.','day']]},
+ {id:'ss-corner',h:'02 · Corner',where:'"Corners without a seam." Replace the HALCYON render.',img:'ss-corner',ratio:'1/1',rad:28,badges:[['l','02 · Corner'],['r','Hard 90 · two 2.5 m faces']],lab:'Hard 90 corner, two faces',spec:'1:1 · 1080×1080 · bottom 16% clear',tasks:[
+  ['Build a corner column: two 2.5 m faces meeting on Hard 90s','Flats on the faces with Hard 90 pairs on the edge. Content wraps the corner as one picture.','build'],
+  ['Hero: three-quarter view straight onto the corner','People in plain blacks walking past to give scale.','day'],
+  ['Close detail of the corner edge','Show that there is no gap in the picture where the faces meet.','day'],
+  ['Soft 90 rounded-edge variant','A second, shorter build or detail with the rounded edge.','day']]},
+ {id:'ss-wave',h:'03 · Wave',where:'"A shape all our own." The S-wave seen from above draws the Screensmith S. Replace the BLOOM render.',img:'ss-wave',ratio:'1/1',rad:28,badges:[['l','03 · Wave'],['r','S-wave · 8 × 2.5 m of flex']],lab:'S-wave, overhead too',spec:'1:1 · 1080×1080 · bottom 16% clear',tasks:[
+  ['Build an 8 × 2.5 m S-wave, concave plus convex','80 flex cabinets. Not at the same time as the 120° curve.','build'],
+  ['Overhead shot so the S reads from above','Drone if indoor flight is allowed, otherwise a high mount or a scissor lift.','day'],
+  ['Ground-level hero with silhouettes','Reflections on the floor, colourful content (BLOOM style).','day']]},
+ {id:'ss-service',h:'04 · Service',where:'"Built to be fixed fast." A magnetic module lifts out and clicks back.',img:'ss-service',ratio:'1/1',rad:28,badges:[['l','04 · Service'],['r','Magnetic 250 × 250 mm modules']],lab:'module lift-out',spec:'1:1 · 1080×1080 · bottom 16% clear',tasks:[
+  ['Front: module lifts out by hand and clicks back','Content running. The picture is seamless again afterwards. Hands in plain blacks.','day'],
+  ['Rear access, same move','From behind the wall, with no cables to unplug.','day'],
+  ['Timed swap, one take','Stopwatch in frame for a social post too.','day']]},
+ {id:'ss-apps',h:'What we build: applications',where:'"Different applications. Same precision." There\'s a big player with six thumbnails. You\'re covering four of them. Product Launch and Activations stay as renders.',img:'ss-apps',ratio:'16/9',rad:16,badges:[['tl','Main stage · sunset']],lab:'one per application',spec:'16:9 · 1920×1080 · plus a thumbnail still of each',tasks:[
+  ['Festivals: "Main stage · sunset"','Main screen plus two portrait side screens on truss, warm sunset content, haze.','day'],
+  ['eSports: "Grand final"','Esports stage look with team graphics. Footage from the FC27 job in H:\\Jobs\\FC27 could fill gaps.','day'],
+  ['Music Events: "Headline set"','Engines on the wall, lights and haze, performer silhouette.','day'],
+  ['New Year\'s Eve: "Harbour foreshore"','Countdown content (10…), night look, a crowd silhouette.','day'],
+  ['Grab a clean thumbnail still from each','For the right-hand list.','day']]},
+ {id:'ss-cab',h:'Five cabinets: photos for Tripo 3D',where:'"Five cabinets. Endless shapes." Photograph each cabinet so it can be made into a 3D model in Tripo for this viewer.',img:'ss-cabinets',ratio:'1/1',rad:16,badges:[],lab:'cabinet on plain ground',spec:'Stills · front, left, back, right at the same height, plus 3 high three-quarter angles · even soft light · matte grey sweep',tasks:[
+  ['1000 × 500 cabinet, stood portrait','Four orthogonal views plus three-quarter views. Screen off for geometry, then one set screen on.','day'],
+  ['500 × 500 flat cabinet','Same set of views.','day'],
+  ['Bender (flex) cabinet, flat and bent ±45°','Shoot it flat, then bent each way.','day'],
+  ['Hard 90 cabinet','Make sure the 45° side edges are clear.','day'],
+  ['Soft 90 cabinet, portrait 250 × 500','Same set of views.','day'],
+  ['Edge detail: two cabinets docked flush','For the "docks flush · one picture" panel.','day']]},
+ {id:'ss-glance',h:'The fleet at a glance: one social post per spec',where:'Five spec cards. Each one becomes its own social post with a shot that proves it.',img:'ss-glance',ratio:'4/5',rad:12,badges:[],lab:'4:5 social',spec:'4:5 and 9:16 · shoot wide enough for both',tasks:[
+  ['P2.9 mm: fine print stays crisp','Small text and logos on the wall from close range, sharp edges.','day'],
+  ['5,000 nits: rich colour in daylight','Roller door open, sun on the screen. Compare it with an ordinary TV if one is around.','day'],
+  ['7,680 Hz: clean on any camera','A phone filming the wall with no flicker or scan lines. Shoot it at high shutter.','day'],
+  ['112.5 m² in one fleet','The whole fleet built or laid out, wide. Overhead if possible.','day'],
+  ['5 cabinets: flat, flex and corners','All five cabinet types in a line-up.','day']]}
+]},
+{id:'gh',title:'Group Hug website',sub:'Ink and red · standalone brand',link:'https://grouphug.social',linkT:'grouphug.social',slots:[
+ {id:'gh-prime',h:'Prime video',where:'"The crowd becomes the show." The placeholder reads "Guests posting and cheering at the wall".',img:'gh-prime',ratio:'16/9',rad:24,badges:[],lab:'scan → post → on screen → cheer',spec:'16:9 · 1920×1080 · 15–30 s · plays with a play button, so it can have sound',tasks:[
+  ['Guest scans the QR code (over the shoulder)','Phone screen readable, the collage behind.','night'],
+  ['Their photo lands on the collage seconds later','The phone and the wall in one frame if possible, plus a reaction.','night'],
+  ['Crowd cheering at the applause meter','Wide, with the meter rising.','night'],
+  ['Poll results moving live','Phones voting and the bars moving on screen.','night'],
+  ['Put up signs that guests may be filmed or photographed','At the door and beside the QR codes, before doors open.','night']]},
+ {id:'gh-broll',h:'B-roll: one clip per feature',where:'Six feature cards plus "And twelve more." Each one needs a short clip. Clips tagged Screen capture are recorded on the computer, not with a camera.',img:'gh-features',ratio:'16/9',rad:16,badges:[],lab:'3–6 s each',spec:'16:9 · 3–6 s per clip · shoot vertical safe for socials',tasks:[
+  ['The crowd plays along','Phones in hand: polls, a quiz, bingo, hearts.','night'],
+  ['AI on every post','The GHE screen showing the checks and quality score as posts come in.','cap'],
+  ['Widgets for everything','A countdown, applause meter and word cloud placed on the collage.','day'],
+  ['Any look, any screen','Themes switching. A portrait totem, LED strip, and a 360° cylinder built from flex if there\'s time.','day'],
+  ['A run sheet that runs the show','A hand presses Go and the cue fires on the wall.','day'],
+  ['Scales with the room','A TV, then the LED wall. Pull the network cable and it keeps playing.','day'],
+  ['Moderation in a tap','A phone moderator page pulling a post, and it disappears from the wall.','night'],
+  ['Every way in','A QR code scanned with no app.','night'],
+  ['Automation that reads the room','A milestone cue fires when the post count hits its number.','night'],
+  ['Video that just plays','Guest videos appearing on the collage.','night'],
+  ['Filters that know the rules','The filter word list in the admin.','cap'],
+  ['Many events, one control room','The admin events list with several events running.','cap'],
+  ['Start from a template','Picking a ready-made event template.','cap'],
+  ['Every setting at your fingertips','Ctrl K finding a setting.','cap'],
+  ['Powerful, and easy to drive','A laptop control room, phone moderator and show-mode tablet side by side.','day'],
+  ['The right keys for everyone','Setting up a client login in People.','cap'],
+  ['A report worth sending','The end-of-event report.','cap'],
+  ['Your data, your call','The studio PC running the AI locally.','day']]}
+]}
+];
+
+const L=[
+{id:'social',title:'Social posts: every screen feature',sub:'One post each · shoot 4:5 and 9:16',items:[
+ ['True curved formats','Flex cabinets bend 45° each, concave or convex.','day'],
+ ['Interoperability: every cabinet works with every other','A mixed build of all five types.','day'],
+ ['AOB reinforced pixels: about 6× tougher than SMD','Pull from the torture tests.','day'],
+ ['Increased contrast ratio','Deep blacks in a dark room next to bright content.','day'],
+ ['170° × 170° viewing angle','Orbit the wall at a steep angle and the colour holds.','day'],
+ ['Rigging: flown and ground-stacked, up to 10 m','Both setups with crew working.','build'],
+ ['2-in-1 flybars double as feet','The same bar used both ways.','build'],
+ ['Floor-standing support system, 6 × 4 m and beyond','The support frame going up.','build'],
+ ['4K+ control from Novastar VX2000 Pro','Processor front panel and the wall it is driving.','day'],
+ ['Cable-free magnetic modules, front and rear service','Use the Service slot footage, cut short.','day'],
+ ['IP65 front and rear','Use the water test footage.','day'],
+ ['85 mm slim cabinets','A side profile showing the depth.','day'],
+ ['East coast coverage, Melbourne to Cairns','The truck loaded and doors closing. Pairs with the road case shots.','build']]},
+{id:'build',title:'Build days: timelapses, tests and cases',sub:'Lock-off cameras · tests run under supervision',items:[
+ ['Timelapse: load-in from the truck to an empty floor','Lock-off wide, high corner, all day.','build'],
+ ['Timelapse: every screen build (curve, corner, wave, application looks)','One locked camera per build. Same position for the build and the strike so they can be cut together.','build'],
+ ['Timelapse: First Light setup','From the afternoon of the 23rd to doors open.','night'],
+ ['Timelapse: load-out','The reverse of the load-in.','build'],
+ ['Torture test: knock test on the AOB pixels','A controlled knock with a tool across the face, then content running fine. Only use a spare cabinet.','day'],
+ ['Torture test: flex bent back and forth repeatedly','Bend through +45° to −45° on a loop.','day'],
+ ['Torture test: magnetic module swaps against the clock','Several swaps in a row, timed.','day'],
+ ['Water test: spray the front with the screen running','IP65 means sprayed water, not submersion. RCD-protected circuit and sign-off before power and water meet.','day'],
+ ['Water test: spray the rear, sealed connectors','Same safety setup.','day'],
+ ['Road cases en masse: whole fleet in rows by colour','Wide and overhead. All 10 types with the coloured trims.','build'],
+ ['Road cases: stacking and locking together','Close on the hardware.','build'],
+ ['Road cases: a line rolling up the ramp into the truck','Low angle on the blue castors.','build'],
+ ['Road cases: label close-ups','EYEBYTE wordmark, icon and code (1000-001, FLEX-001…).','build']]},
+{id:'people',title:'People and brand',sub:'Eyebyte branded',items:[
+ ['Eyebyte crew portraits, one by one','In Eyebyte tees, the lit wall behind.','day'],
+ ['Eyebyte crew group shot','Everyone in front of the full build.','day'],
+ ['Crew at work: candids','Rigging, patching, laughing. Natural, not posed.','build'],
+ ['T-shirts: worn shots','Front and back print, in front of the wall.','day'],
+ ['T-shirts: flat lay or hanging product shots','Clean background, even light.','day'],
+ ['First Light crowd: arrivals and atmosphere','Wide, mid and candid shots across 6–9pm.','night'],
+ ['First Light crowd: faces lit by the screen','Reactions to the reveal moment.','night'],
+ ['Presentation: record the full talk','Two cameras (wide plus tight on the presenter), clean audio from the desk, the slides captured separately.','night'],
+ ['Presentation: audience cutaways','Listening, laughing, phones up.','night']]},
+{id:'using',title:'People using the software',sub:'For each: an over-the-shoulder camera shot plus a matching screen recording',items:[
+ ['Screen Builder: Eyebyte','Designing a curved build in 3D, then the same build standing on the floor.','day'],
+ ['Screen Builder: Screensmith','The Screensmith-themed builder, with the Share window and Spec PDF.','day'],
+ ['Group Hug admin','Events, moderation, run sheet.','day'],
+ ['Resolume','Live operation: clips triggering on the wall.','day'],
+ ['Group Hug phone app','A guest posting, the phone screen clear.','night'],
+ ['Engines','Tweaking engine parameters live while the wall responds.','day'],
+ ['Screen recordings of each, clean 4K','The same actions as the camera shots, so they can be cut together.','cap']]},
+{id:'engines',title:'Engines on screen: every engine plays',sub:'Get a wide shot of each on the wall, a close shot, and a clean screen recording',items:[
+ ['Glyph Engine','','day'],['Glitch Engine','','day'],['Wireframe Engine','','day'],['Liquid Engine','','day'],['Smoke Engine','','day'],['Bubble Engine','','day'],['Circuit Engine','','day'],['Fabric Engine','','day'],
+ ['Fusion Engine (live diffusion)','A live camera on a person feeding the wall, then the diffused result.','day'],
+ ['Clean screen recordings of every engine','Direct from the output for edits and socials.','cap']]},
+{id:'logos',title:'Logos that must be seen on screen',sub:'Each one on the wall and filmed clean, wide and close',items:[
+ ['Eyebyte','','day'],['Screensmith','','day'],['Group Hug','','day'],['Synthetic Design','','day'],['QCE','Get the file before the shoot.','day'],['Venue','Get the logo file from the venue and confirm they\'re happy for it to appear.','day']]}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TN={build:'Build',day:'Day',night:'First Light',cap:'Screen capture'};
+const task=(id,[t,d,w])=>`<li class="tk" data-id="${id}" data-w="${w}"><input type="checkbox" id="c-${id}" aria-label="${esc(t)}"><label for="c-${id}"><div class="t">${esc(t)}</div>${d?`<div class="d">${esc(d)}</div>`:''}<div class="by"></div></label><div class="side"><span class="tag ${w}">${TN[w]}</span><button type="button" class="nb" aria-expanded="false">Add note</button></div><div class="nw"><textarea id="n-${id}" maxlength="2000" aria-label="Note for ${esc(t)}" placeholder="Card, clip numbers, what's missing, who has it…"></textarea><div class="nst"></div></div><div class="nv"></div></li>`;
+const mock=s=>`<div class="mock" style="aspect-ratio:${s.ratio};border-radius:${s.rad}px;max-width:${s.ratio==='4/5'?'300px':s.ratio==='1/1'?'360px':'100%'}"><div class="safe"></div><div class="x"></div><div class="lab">${esc(s.lab)}</div>${s.badges.length?'<div class="no"></div>':''}${s.badges.map(([p,t])=>`<span class="bd ${p}">${esc(t)}</span>`).join('')}</div>`;
+
+let html='';
+for(const g of S){
+ html+=`<section class="grp" id="${g.id}"><div class="gh"><h2>${esc(g.title)}</h2><span class="c">${esc(g.sub)}</span><a href="${g.link}">${esc(g.linkT)} ↗</a></div>`;
+ if(g.intro)html+=`<div class="plain"><div class="shot" style="padding:12px 0"><img src="img/${g.intro.img}.webp" alt="" loading="lazy"><div class="cap">${esc(g.intro.cap)}</div></div></div>`;
+ for(const s of g.slots){
+  html+=`<article class="slot" data-slot><div><h3>${esc(s.h)}</h3><div class="where">${esc(s.where)}</div><ul class="tasks">${s.tasks.map((t,i)=>task(s.id+'-'+i,t)).join('')}</ul></div><div class="vis"><div class="shot"><img src="img/${s.img}.webp" alt="Current website section" loading="lazy"><div class="cap">Where it goes, as the site looks now · <a href="${g.link}">open the site ↗</a></div></div>${mock(s)}<div class="spec"><b>Framing mockup.</b> Dashed line is the safe zone; the hatched strip holds the site's labels. ${esc(s.spec)}</div></div></article>`;
+ }
+ html+='</section>';
+}
+for(const g of L){
+ html+=`<section class="grp" id="${g.id}"><div class="gh"><h2>${esc(g.title)}</h2><span class="c">${esc(g.sub)}</span></div><div class="plain" data-slot><ul class="tasks">${g.items.map((t,i)=>task(g.id+'-'+i,t)).join('')}</ul></div></section>`;
+}
+const app=document.getElementById('app');app.innerHTML=html;
+document.getElementById('jump').innerHTML=[...S,...L].map(g=>`<a href="#${g.id}">${esc(g.title.split(':')[0])}</a>`).join('');
+
+const API='';// set to the Worker URL + '/api/shots' to share ticks and notes across the crew
+const LS='fl-shots';
+const st={};// id -> {done,note,by}
+const boxes=[...app.querySelectorAll('.tk')];
+const byId={};for(const li of boxes)byId[li.dataset.id]=li;
+const sync=document.getElementById('sync');
+const who=document.getElementById('who');
+try{who.value=localStorage.getItem('fl-who')||''}catch(e){}
+who.addEventListener('change',()=>{try{localStorage.setItem('fl-who',who.value.trim())}catch(e){}});
+let filt='all';
+const ago=t=>{if(!t)return'';const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':new Date(t).toLocaleDateString('en-AU',{day:'numeric',month:'short'})};
+function paintRow(li){
+ const r=st[li.dataset.id]||{};const on=!!r.done;
+ li.classList.toggle('done',on);li.querySelector('input').checked=on;
+ li.querySelector('.by').textContent=on?('Done'+(r.by?' · '+r.by:'')+(r.at?' · '+ago(r.at):'')):'';
+ const ta=li.querySelector('textarea'),nv=li.querySelector('.nv'),nb=li.querySelector('.nb');
+ const note=r.note||'';
+ if(document.activeElement!==ta&&!ta.dataset.dirty)ta.value=note;
+ nv.textContent=note;
+ nb.classList.toggle('has',!!note);
+ nb.textContent=li.querySelector('.nw').classList.contains('open')?'Close note':(note?'Edit note':'Add note');
+}
+function paint(){
+ let n=0;
+ for(const li of boxes){paintRow(li);const on=li.classList.contains('done');if(on)n++;
+  const show=filt==='all'||(filt==='open'?!on:li.dataset.w===filt);li.classList.toggle('hide',!show)}
+ for(const b of app.querySelectorAll('[data-slot]'))b.classList.toggle('hide',!b.querySelector('.tk:not(.hide)'));
+ for(const g of app.querySelectorAll('section.grp'))g.classList.toggle('hide',!g.querySelector('[data-slot]:not(.hide)'));
+ document.getElementById('pc').textContent=`${n} / ${boxes.length} done`;
+ document.getElementById('pb').style.width=(n/boxes.length*100)+'%';
+}
+paint();
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('.f');if(!b)return;filt=b.dataset.w;for(const x of document.querySelectorAll('.f'))x.setAttribute('aria-pressed',x===b);paint()});
+
+const status=(t,err)=>{sync.textContent=t;sync.classList.toggle('err',!!err)};
+async function send(body){
+ if(!API){const r={...(st[body.id]||{})};if('done' in body){r.done=body.done;r.by=body.by;r.at=Date.now()}if('note' in body)r.note=body.note;st[body.id]=r;try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}return}
+ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok)throw new Error(r.status);
+ const {row}=await r.json();if(row)st[row.id]={done:!!row.done,note:row.note||'',by:row.by||'',at:row.at};
+}
+app.addEventListener('change',async e=>{
+ if(e.target.type!=='checkbox')return;
+ const li=e.target.closest('.tk');const id=li.dataset.id,on=e.target.checked,by=who.value.trim();
+ st[id]={...(st[id]||{}),done:on,by,at:Date.now()};paint();
+ try{await send({id,done:on,by});status(API?'Saved · shared with the team':'Saved on this device only',!API)}catch(x){status('Not saved — check signal',true);e.target.checked=!on;st[id].done=!on;paint()}
+});
+app.addEventListener('click',e=>{
+ const nb=e.target.closest('.nb');if(!nb)return;
+ const li=nb.closest('.tk'),nw=li.querySelector('.nw');const open=!nw.classList.contains('open');
+ nw.classList.toggle('open',open);nb.setAttribute('aria-expanded',open);paintRow(li);
+ if(open)li.querySelector('textarea').focus();
+});
+const timers={};
+async function saveNote(li){
+ const ta=li.querySelector('textarea'),ns=li.querySelector('.nst'),id=li.dataset.id;
+ clearTimeout(timers[id]);if(!ta.dataset.dirty)return;
+ const note=ta.value;ns.textContent='Saving…';
+ try{await send({id,note});if(ta.value===note)delete ta.dataset.dirty;ns.textContent='Saved';status(API?'Saved · shared with the team':'Saved on this device only',!API);paintRow(li)}
+ catch(x){ns.textContent='Not saved — check signal. It will retry.';timers[id]=setTimeout(()=>saveNote(li),5000)}
+}
+app.addEventListener('input',e=>{
+ if(e.target.tagName!=='TEXTAREA')return;const li=e.target.closest('.tk');
+ e.target.dataset.dirty='1';li.querySelector('.nst').textContent='Typing…';
+ clearTimeout(timers[li.dataset.id]);timers[li.dataset.id]=setTimeout(()=>saveNote(li),900);
+});
+app.addEventListener('focusout',e=>{if(e.target.tagName==='TEXTAREA')saveNote(e.target.closest('.tk'))});
+
+let busy=false;
+async function pull(){
+ if(!API){try{Object.assign(st,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}paint();status('Saving on this device only',true);return}
+ if(busy||document.hidden)return;busy=true;
+ try{
+  const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+  const {rows}=await r.json();
+  for(const k in st)delete st[k];
+  for(const row of rows)st[row.id]={done:!!row.done,note:row.note||'',by:row.by||'',at:row.at};
+  paint();status('Live · shared with the team');
+ }catch(x){status('Offline — retrying',true)}
+ busy=false;
+}
+pull();if(API)setInterval(pull,6000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+}
+</script>
+</body>
+</html>
