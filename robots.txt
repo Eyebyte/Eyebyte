@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /firstlight/
 
 Sitemap: https://eyebyte.tv/sitemap.xml
-
-Disallow: /firstlight/
