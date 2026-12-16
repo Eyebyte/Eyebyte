@@ -77,7 +77,7 @@ html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webk
 .ch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}#wd input[type=number]{width:62px;background:#120d09;color:var(--cream);border:1px solid var(--ln);border-radius:5px;padding:2px 4px}#wd small{color:var(--mut);font-size:11px;display:block}
 textarea{width:100%;background:#120d09;color:var(--cream);border:1px solid var(--ln);border-radius:7px;padding:6px;font:11px/1.3 ui-monospace,Menlo,monospace;resize:vertical}
 @media(max-width:720px){body{flex-direction:column-reverse}#side{width:100%;height:42%;border-right:0;border-top:1px solid var(--ln)}#hint{font-size:0}#hint::after{font-size:10px}}
-#hint::after{content:"v1.055";display:block;margin-top:3px;color:#d9a441;font-weight:600;letter-spacing:.06em;opacity:.8}#shp{padding:9px}#shp.show{display:block}#shp .shh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}#shp .shh b{font-size:10px;letter-spacing:.14em;color:var(--gold)}#shp .shh small{font-size:10px;color:var(--mut)}#shp .shc{display:flex;gap:5px}#shp textarea{flex:1;min-width:0;height:30px;resize:none;overflow:hidden;white-space:nowrap;font:11px ui-monospace,Menlo,monospace;padding:7px 8px}#shp .shg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-top:5px}#shp .shg button,#shp .shc button{padding:6px 4px;font-size:12px;white-space:nowrap}#exr button{border-color:#6b4a1a}body.fs #side,body.fs #tb,body.fs #hint,body.fs #st,body.fs #wd,body.fs #dm,body.fs #shp,body.fs #toast,body.fs .logo,body.fs #cvw{display:none!important}body.fs #stage{position:fixed;inset:0}
+#hint::after{content:"v1.057";display:block;margin-top:3px;color:#d9a441;font-weight:600;letter-spacing:.06em;opacity:.8}#shp{padding:9px}#shp.show{display:block}#shp .shh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}#shp .shh b{font-size:10px;letter-spacing:.14em;color:var(--gold)}#shp .shh small{font-size:10px;color:var(--mut)}#shp .shc{display:flex;gap:5px}#shp textarea{flex:1;min-width:0;height:30px;resize:none;overflow:hidden;white-space:nowrap;font:11px ui-monospace,Menlo,monospace;padding:7px 8px}#shp .shg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-top:5px}#shp .shg button,#shp .shc button{padding:6px 4px;font-size:12px;white-space:nowrap}#exr button{border-color:#6b4a1a}body.fs #side,body.fs #tb,body.fs #hint,body.fs #st,body.fs #wd,body.fs #dm,body.fs #shp,body.fs #toast,body.fs .logo,body.fs #cvw{display:none!important}body.fs #stage{position:fixed;inset:0}
 /* floating Wiring and Share windows: drag them by the title bar */
 .wgrip{display:inline-block;width:10px;height:14px;margin-right:8px;vertical-align:-2px;opacity:.5;background-image:radial-gradient(currentColor 1.1px,transparent 1.4px);background-size:5px 5px}
 .wtabs{flex-wrap:nowrap!important;gap:4px!important;overflow-x:auto;margin:0 0 10px;padding-bottom:1px;scrollbar-width:none}
@@ -114,7 +114,7 @@ const TY={F2:{n:'Long 500×1000',l:'Long',w:2,h:4,s:80,i:'<rect x="8" y="2" widt
 FX:{n:'Flex 500×500 · each side ±22.5°',l:'Flex',w:2,h:2,s:120,fx:1,i:'<path d="M3 7q4.5-4 9 0t9 0v10q-4.5 4-9 0t-9 0z"/>'},
 C45:{n:'Hard 90 · 500×500 with 45° edge',l:'Hard 90',w:2,h:2,s:25,i:'<path d="M5 19V5l14 14z"/>'},C90:{n:'Soft 90 · 250×500 arc',l:'Soft 90',w:1,h:2,s:48,a:90,i:'<path d="M4 5h6a10 10 0 0 1 10 10v5h-6v-5a4 4 0 0 0-4-4H4z"/>'}};
 const KEYS=Object.keys(TY),LORD=[0,1,2,3,4,5,6,7,8,10,11,12,9],LOOKS=['Plasma','Rings','Scan','Spectrum','Grid','Fire','Bars','Rain','Stripes','White','Tunnel','Aurora','Lava'],BEND=[['bl','Left edge'],['br','Right edge']];
-let P=[],SC={},nsc=0,nid=0,tool='F2',rot=0,flip=0,newYaw=0,sel=new Set(),hist=[],look=0,spin=false;
+let P=[],SC={},nsc=0,nid=0,tool=null,rot=0,flip=0,newYaw=0,sel=new Set(),hist=[],look=0,spin=false;
 // the design in the link is captured FIRST, before anything can rewrite the URL; it always wins over the locally saved design
 var BOOTED=0;const BOOTV=/[#&?]view=/.test(location.hash+location.search),BOOT=(()=>{try{return(window.__CODE||new URLSearchParams(location.search).get('code')||location.hash.slice(1)).replace(/^view=/,'').replace(/^code=/,'')}catch(e){return''}})();
 try{const s=BOOT?null:JSON.parse(localStorage.getItem('eb-screen3'));if(s&&s.P){P=s.P;SC=s.SC;nsc=s.nsc;nid=Math.max(0,...P.map(p=>p.id))}}catch(e){}
@@ -420,6 +420,8 @@ const area=p=>{const[w,h]=dm(p);return w*h*G*G};
 // Data: starts at the same bottom corner and snakes along rows; the column snake is used only when it needs fewer ports (v1.055).
 function wiring(){const R={pw:[],dt:[]},by={},E=1e-9;let pn=0,dn=0;P.forEach(p=>(by[p.sc]=by[p.sc]||[]).push(p));
  const sum=L=>L.reduce((s,p)=>s+area(p),0);
+ // v1.056: a data lead cannot reach up or down from a cabinet 1 m tall, so a run is cut wherever it would have to.
+ const tall=p=>dm(p)[1]*G>=1-E,reach=(a,b)=>a.y===b.y||!(tall(a)||tall(b)),cutV=pl=>{const o=[];pl.runs.forEach(r=>{let c=[r[0]];for(let i=1;i<r.length;i++){if(reach(r[i-1],r[i]))c.push(r[i]);else{o.push(c);c=[r[i]]}}o.push(c)});return{runs:o,split:pl.split,len:pl.len}};
  const lines=(L,k)=>{const b={};L.forEach(p=>(b[p[k]]=b[p[k]]||[]).push(p));return Object.keys(b).map(Number).sort((a,c)=>k==='y'?a-c:c-a).map(v=>b[v].slice().sort((a,c)=>k==='y'?c.x-a.x||a.y-c.y:a.y-c.y||c.x-a.x))};
  const pack=(LN,cap,join)=>{const runs=[];let cur=null,ca=0,nl=0,split=0;
   LN.forEach(ln=>{const A=sum(ln);
@@ -435,8 +437,8 @@ function wiring(){const R={pw:[],dt:[]},by={},E=1e-9;let pn=0,dn=0;P.forEach(p=>
  const ids=Object.keys(by).sort((a,b)=>a-b),plan={};
  ids.forEach(id=>{const L=by[id],rows=lines(L,'y'),cols=lines(L,'x');
   pack(rows,pwCap(),false).runs.forEach(l=>R.pw.push({n:++pn,sc:+id,list:l,area:sum(l)}));
-  const H=pack(rows,DT,true),V=pack(cols,DT,true),tH=tight(rows,DT),tV=tight(cols,DT);plan[id]={neat:better(V,H)?[V,'V']:[H,'H'],tight:tV.runs.length<tH.runs.length?[tV,'V']:[tH,'H']}});
- const PORTS=20,over=ids.reduce((s,id)=>s+plan[id].neat[0].runs.length,0)>PORTS;
+  const H=cutV(pack(rows,DT,true)),V=cutV(pack(cols,DT,true)),tH=cutV(tight(rows,DT)),tV=cutV(tight(cols,DT));plan[id]={neat:better(V,H)?[V,'V']:[H,'H'],tight:tV.runs.length<tH.runs.length?[tV,'V']:[tH,'H']}});
+ const PORTS=(window.SBPROC&&window.SBPROC.ports)||20,over=ids.reduce((s,id)=>s+plan[id].neat[0].runs.length,0)>PORTS;
  ids.forEach(id=>{const q=plan[id],[pl,dir]=over&&q.tight[0].runs.length<q.neat[0].runs.length?q.tight:q.neat;pl.runs.forEach(l=>R.dt.push({n:++dn,sc:+id,list:l,area:sum(l),dir,full:pl===q.tight[0]}))});
  return R}
 function backInfo(p){const[w,h]=dm(p),u=(p.x+w/2)*G,v=(p.y+h/2)*G,o=[0,0,0],a=[0,0,0],c=[0,0,0],V3=THREE.Vector3;surf(p.sc,u,v,o);surf(p.sc,u+.004,v,a);surf(p.sc,u,v+.004,c);
@@ -460,7 +462,7 @@ function renderWire(){const R=wiring(),f=(n,d)=>n.toFixed(d),tot=P.reduce((s,p)=
  else if(wTab==='dt'){let px=0,L=0;h+=`<table class="tb2"><tr><th>Run</th><th>Panels</th><th>m²</th><th>Pixels</th><th>Cat6 ≈m</th></tr>`;
   R.dt.forEach(r=>{const p0=r.list[0],pxs=r.area/.25*168*168;let len=p0.y*G+1;r.list.forEach((p,i)=>{if(i)len+=(Math.abs(p.x-r.list[i-1].x)+Math.abs(p.y-r.list[i-1].y))*G});px+=pxs;L+=len;
    h+=`<tr><td>${chip(rcol(0,r.n))}D${r.n}${sub(r)}</td><td>${r.list.length}</td><td>${f(r.area,2)}</td><td>${Math.round(pxs/1000)}k</td><td>${f(len,0)}</td></tr>`});
-  h+=`<tr class="t"><td>${R.dt.length} ports</td><td>${P.length}</td><td>${f(tot,2)}</td><td>${(px/1e6).toFixed(2)}M</td><td>${f(L,0)}</td></tr></table><small>Each screen has its own ports. Data starts at the same bottom corner as power and snakes along rows. It goes up columns only on a screen where that needs fewer ports. A port takes whole rows or columns and ends at the end of one. If that would need more than 20 ports, ports are filled to the limit instead. Max 4.5 m² per data port. Length includes a 1 m drop per run.</small>`}
+  h+=`<tr class="t"><td>${R.dt.length} ports</td><td>${P.length}</td><td>${f(tot,2)}</td><td>${(px/1e6).toFixed(2)}M</td><td>${f(L,0)}</td></tr></table><small>Each screen has its own ports. Data starts at the same bottom corner as power and snakes along rows. It goes up columns only on a screen where that needs fewer ports. A port takes whole rows or columns and ends at the end of one. A data lead never goes up or down from a 500×1000 cabinet, so those are always wired along the row. If the plan needs more ports than the chosen processor has, ports are filled to the limit instead. Max 4.5 m² per data port. Length includes a 1 m drop per run.</small>`}
  else{h+=`<table class="tb2"><tr><th>Panel</th><th>Qty</th><th>kg each</th><th>kg</th></tr>`;KEYS.forEach(k=>{const n=used(k);if(!n)return;const T=TY[k],a=T.w*T.h*G*G;h+=`<tr><td>${T.l}</td><td>${n}</td><td>${f(a*KGM,2)}</td><td>${f(n*a*KGM,1)}</td></tr>`});
   h+=`<tr><td>Patch cables</td><td>${patch()}</td><td>${CKG.toFixed(2)}</td><td>${f(patch()*CKG,1)}</td></tr><tr class="t"><td>Total</td><td>${P.length}</td><td></td><td>${f(kgAll(tot),1)}</td></tr></table><table class="tb2"><tr><th>Screen</th><th>Panels</th><th>m²</th><th>kg</th></tr>`;
   Object.keys(SC).forEach((id,i)=>{const L=P.filter(p=>p.sc==id),a=L.reduce((s,p)=>s+area(p),0);h+=`<tr><td>Screen ${i+1}</td><td>${L.length}</td><td>${f(a,2)}</td><td>${f(a*KGM,1)}</td></tr>`});
@@ -760,7 +762,7 @@ async function pixelMapCanvas(){const items=Object.keys(SC).filter(id=>P.some(p=
  return cv}
 async function exportPixelMap(){if(!P.length)return toast('Add some panels first');try{const cv=await pixelMapCanvas();cv.toBlob(b=>{dl(b,'eyebyte-pixel-map-'+cv.width+'x'+cv.height+'.png');toast('Pixel map exported ('+cv.width+' x '+cv.height+')')})}catch(e){toast('Export failed: '+e.message)}}
 uiReady=1;
-let fromLink=false;if(BOOT&&!(fromLink=loadCode(BOOT))){try{const s=JSON.parse(localStorage.getItem('eb-screen3'));if(s&&s.P){P=s.P;SC=s.SC;nsc=s.nsc;nid=Math.max(0,...P.map(p=>p.id))}}catch(e){}}norm();if(VIEW)buildView();BOOTED=1;build();fit();if(BOOT&&!VIEW)try{toast(fromLink?'Loaded the design from the link \u2014 '+P.length+' panels, '+Object.keys(SC).length+' screen'+(Object.keys(SC).length>1?'s':''):'That link\u2019s code isn\u2019t valid \u2014 showing your last saved design')}catch(e){}
+let fromLink=false;if(BOOT&&!(fromLink=loadCode(BOOT))){try{const s=JSON.parse(localStorage.getItem('eb-screen3'));if(s&&s.P){P=s.P;SC=s.SC;nsc=s.nsc;nid=Math.max(0,...P.map(p=>p.id))}}catch(e){}}if(!BOOT&&!VIEW&&!P.length){let fresh=false;try{fresh=localStorage.getItem('eb-screen3')===null}catch(e){}if(fresh){const id=newScreen(0,0,0);fill('F2',12,3,-12,0,id);SC[id].y=1}}norm();if(VIEW)buildView();BOOTED=1;build();fit();if(BOOT&&!VIEW)try{toast(fromLink?'Loaded the design from the link \u2014 '+P.length+' panels, '+Object.keys(SC).length+' screen'+(Object.keys(SC).length>1?'s':''):'That link\u2019s code isn\u2019t valid \u2014 showing your last saved design')}catch(e){}
 </script><script>
 /* floating Wiring and Share windows */
 (function(){var mq=matchMedia('(max-width:720px)'),z=40;
@@ -818,6 +820,28 @@ function scrCabs(){const L=pmLayout(),at={},ex={},K=Math.round(168*G/.5),cabs=[]
  return{cabs,W:L.W,H:L.H,ports:R.dt.length}}
 function exportSCR(){if(!P.length)return toast('Add some panels first');try{const d=scrCabs();if(d.ports>255||d.cabs.some(k=>k.x<0||k.y<0||k.x+k.w>65535||k.y+k.h>65535||k.c>65535))throw new Error('the layout is too large for one file');
   dl(new Blob([scrFile(d.cabs,d.W,d.H)],{type:'application/octet-stream'}),'eyebyte-screen-'+d.W+'x'+d.H+'.scr');
-  toast('SCR exported · '+d.cabs.length+' cabinets on '+d.ports+' port'+(d.ports>1?'s':'')+(d.ports>20?' · more than 20 ports, check your controller':''))}catch(e){toast('SCR export failed: '+e.message)}}
+  toast('SCR exported · '+d.cabs.length+' cabinets on '+d.ports+' port'+(d.ports>1?'s':'')+(d.ports>window.SBPROC.ports?' \u00b7 more ports than one '+window.SBPROC.n.replace('NovaStar ','')+' has':''))}catch(e){toast('SCR export failed: '+e.message)}}
 (function(){const b=$('#exs');if(b)b.onclick=exportSCR})();
+</script><script>
+/* v1.056: processor choice in the Wiring window, with a capacity check. Figures are NovaStar's published 8-bit 60 Hz limits. */
+const SBPROCS=[
+ {id:'vx2000pro',n:'NovaStar VX2000 Pro',ports:20,px:13e6,w:16384,h:8192,port:65e4,note:'All-in-one controller · 20 Ethernet ports · 13 million pixels · up to 16,384 wide or 8,192 high'},
+ {id:'vx1000',n:'NovaStar VX1000',ports:10,px:65e5,w:10240,h:8192,port:65e4,note:'All-in-one controller · 10 Ethernet ports · 6.5 million pixels · up to 10,240 wide or 8,192 high'},
+ {id:'mctrl660pro',n:'NovaStar MCTRL660 PRO',ports:6,px:2304000,w:3840,h:3840,port:65e4,note:'Sending controller · 6 Ethernet ports · 1920×1200@60 (2.3 million pixels) · custom sizes up to 3,840 wide or high'},
+ {id:'mctrl660',n:'NovaStar MCTRL660',ports:4,px:2304000,w:3840,h:3840,port:65e4,note:'Sending controller · 4 Ethernet ports · 1920×1200@60 (2.3 million pixels) · custom sizes up to 3,840 wide or high'}];
+(function(){let id='';try{id=localStorage.getItem('sb-proc')||''}catch(e){}window.SBPROC=SBPROCS.find(c=>c.id===id)||SBPROCS[0]})();
+function procCheck(){const c=window.SBPROC,R=wiring(),ports=R.dt.length,K=168*168/.25,px=Math.round(P.reduce((s,p)=>s+area(p),0)*K),big=Math.round(R.dt.reduce((m,r)=>Math.max(m,r.area),0)*K);let bw=0,bh=0,lay=true;
+ try{pmLayout().place.forEach(r=>{bw=Math.max(bw,r.x+r.w);bh=Math.max(bh,r.y+r.h)})}catch(e){lay=false}
+ const bad=[];if(ports>c.ports)bad.push('needs '+ports+' ports, has '+c.ports);if(px>c.px)bad.push((px/1e6).toFixed(2)+'M pixels, limit '+(c.px/1e6).toFixed(c.px%1e6?1:0)+'M');
+ if(!lay)bad.push('screens do not fit one output canvas');else{if(bw>c.w)bad.push('layout is '+bw+' px wide, limit '+c.w);if(bh>c.h)bad.push('layout is '+bh+' px high, limit '+c.h);if(bw*bh>c.px&&px<=c.px)bad.push('output area '+bw+' × '+bh+' is over the pixel limit')}
+ if(big>c.port)bad.push('a port carries '+Math.round(big/1e3)+'k pixels, limit '+Math.round(c.port/1e3)+'k');
+ return{c,ports,px,big,bw,bh,bad,units:Math.max(1,Math.ceil(ports/c.ports),Math.ceil(px/c.px)),full:R.dt.some(r=>r.full)}}
+(function(){const st=document.createElement('style');st.textContent='.wproc{border:1px solid var(--ln);border-radius:10px;padding:8px 10px;margin:0 0 8px}.wproc label{display:flex;align-items:center;gap:8px;font-weight:700}.wproc select{flex:1;min-width:0;padding:5px 6px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:inherit;font:inherit}.wproc small{display:block;margin-top:5px}.wpc{margin-top:6px;padding:5px 8px;border-radius:8px;font-weight:700;font-size:12px}.wpc.ok{background:rgba(46,160,67,.16);color:#2ea043}.wpc.bad{background:rgba(229,72,77,.16);color:#e5484d}.wpg{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin-top:6px;font-size:11.5px}.wpg b{font-weight:700}.wpg .x{color:#e5484d}';document.head.appendChild(st);
+ const rw=renderWire;renderWire=function(){rw();const b=$('#wbody');if(!b)return;const k=procCheck(),c=k.c,f=n=>n>=1e6?(n/1e6).toFixed(2)+'M':Math.round(n/1e3)+'k',d=document.createElement('div');d.className='wproc';
+  d.innerHTML='<label>Processor<select id="wps">'+SBPROCS.map(q=>'<option value="'+q.id+'"'+(q===c?' selected':'')+'>'+q.n+'</option>').join('')+'</select></label><small>'+c.note+'</small>'+
+   (P.length?'<div class="wpc '+(k.bad.length?'bad':'ok')+'">'+(k.bad.length?'Over capacity: '+k.bad.join(' · ')+(k.units>1?' · would take '+k.units+' of these':''):'Within capacity for one '+c.n.replace('NovaStar ',''))+'</div>'+
+   '<div class="wpg"><span'+(k.ports>c.ports?' class="x"':'')+'>Ports <b>'+k.ports+' / '+c.ports+'</b></span><span'+(k.px>c.px?' class="x"':'')+'>Pixels <b>'+f(k.px)+' / '+f(c.px)+'</b></span><span'+(k.bw>c.w||k.bh>c.h||k.bw*k.bh>c.px?' class="x"':'')+'>Output area <b>'+k.bw+' × '+k.bh+'</b></span><span'+(k.big>c.port?' class="x"':'')+'>Busiest port <b>'+f(k.big)+' / '+f(c.port)+'</b></span></div>'+
+   (k.full?'<small>Ports are filled to the limit on at least one screen to fit this processor, so some runs end part-way along a row.</small>':''):'');
+  b.prepend(d);$('#wps').onchange=e=>{window.SBPROC=SBPROCS.find(q=>q.id===e.target.value)||SBPROCS[0];try{localStorage.setItem('sb-proc',window.SBPROC.id)}catch(x){}if(window.WSEL)window.WSEL=null;drawWire();renderWire()}};
+ try{if(typeof uiX==='function'&&uiReady)uiX()}catch(e){}})();
 </script></body></html>
