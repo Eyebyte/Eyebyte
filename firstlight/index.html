@@ -128,7 +128,7 @@ section.grp{padding-top:34px}
 footer{color:var(--dim);font-size:13px;padding:20px 0 50px}
 </style>
 <main class="w" id="app"></main>
-<footer class="w">Ticks and notes save as soon as you make them. Video specs under each mockup are suggested defaults. Check the exact size in each site's code before export.</footer>
+<footer class="w">Ticks and notes save as soon as you make them and are shared with everyone who opens this page; it refreshes every few seconds. Video specs under each mockup are suggested defaults. Check the exact size in each site's code before export.</footer>
 
 <script>
 {
@@ -286,7 +286,7 @@ for(const g of L){
 const app=document.getElementById('app');app.innerHTML=html;
 document.getElementById('jump').innerHTML=[...S,...L].map(g=>`<a href="#${g.id}">${esc(g.title.split(':')[0])}</a>`).join('');
 
-const API='';// set to the Worker URL + '/api/shots' to share ticks and notes across the crew
+const API='https://firstlight.grouphug.workers.dev/api/shots';
 const LS='fl-shots';
 const st={};// id -> {done,note,by}
 const boxes=[...app.querySelectorAll('.tk')];
