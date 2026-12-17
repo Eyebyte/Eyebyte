@@ -2771,6 +2771,7 @@
   @media (prefers-reduced-motion:reduce) { .sticky-cta, .work-tile-media img { transition:none; } }
 </style>
 
+<script defer src="assets/enquiry-insight.js"></script>
 </head>
 <body data-work-section="draft">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -3160,7 +3161,7 @@
 <p class="enquiry-hint">Your message goes straight to Eyebyte. We’ll be in touch as soon as we can.</p>
 <button class="enquiry-submit" type="submit">Let’s make it happen <span aria-hidden="true">↗</span></button>
 <p aria-live="polite" class="enquiry-status" data-state="info" id="enquiry-status" role="status"></p>
-<p class="enquiry-privacy">We only use your details to reply to your enquiry. <a href="privacy.html">Privacy policy</a></p>
+<p class="enquiry-privacy">We only use your details to reply to your enquiry. It also tells us how you found us, what you looked at here and the device you’re on. <a href="privacy.html#collect">Privacy policy</a></p>
 </form>
 <div class="contact-email-row"><a class="contact-email" href="mailto:eyebyte@gmail.com">eyebyte@gmail.com</a><button class="copy-email" data-copy-email="eyebyte@gmail.com" type="button">Copy email <span aria-hidden="true">⧉</span></button></div>
 </div>
@@ -3205,7 +3206,7 @@
 <summary>Privacy &amp; website services</summary>
 <div class="footer-privacy-content">
 <h3>Privacy information</h3>
-<p>Nothing about you is saved by this site, and no data is harvested. We only use what you send us to reply, quote and run your event, and we never sell it. The enquiry form, our email, the videos and the visit counter run on outside services, which receive some technical information from your browser.</p>
+<p>No analytics, no ad trackers. While you browse, this site keeps a note in your own browser of how you found it and what you looked at, which only reaches us if you send an enquiry. We only use what you send us to reply, quote and run your event, and we never sell it. The enquiry form, our email, the videos and the visit counter run on outside services, which receive some technical information from your browser.</p>
 <p><a href="privacy.html">Read the full privacy policy →</a></p>
 </div>
 </details>
@@ -3252,19 +3253,39 @@
 
         const controller = new AbortController();
         const timeoutId = window.setTimeout(() => controller.abort(), 20000);
+        let enquiryRef = '';
         try {
-          // The access_key is already present as a hidden HTML field, so do not append it again.
           const formData = new FormData(enquiryForm);
-          // Submit using Web3Forms' documented FormData pattern; the visitor stays on this page.
+          const val = (k) => String(formData.get(k) || '').trim();
+          const I = window.EnquiryInsight;
+          let payload;
+          if (I) {
+            // The whole picture goes in the email: the enquiry, quick actions, how they found us,
+            // what they looked at and their device (assets/enquiry-insight.js).
+            enquiryRef = I.reference('EB');
+            const when = val('event_date'), ev = when ? I.eventDate(when) : null;
+            const built = I.build({
+              site: 'Eyebyte', ref: enquiryRef, name: val('name'), email: val('email'), project: val('project'),
+              date: when, location: val('location'), message: val('message'),
+              enquiry: [['Name', val('name')], ['Email', val('email')], ['Event / project', val('project')],
+                ['Event date', ev ? ev.full : when], ['Location', val('location')], ['Rough scale', val('scale')], ['The idea', val('message')]]
+            });
+            payload = Object.assign({ access_key: accessKey, subject: built.subject, from_name: 'Eyebyte website', replyto: val('email'), botcheck: formData.get('botcheck') ? true : '' }, built.fields);
+          } else {
+            payload = Object.fromEntries(formData.entries());
+          }
+          // Web3Forms takes JSON; the visitor stays on this page.
           const response = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
-            body: formData,
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(payload),
             signal: controller.signal
           });
           const result = await response.json().catch(() => ({}));
           if (!response.ok || result.success !== true) {
             throw new Error(result.message || result.body?.message || `Email service returned HTTP ${response.status}.`);
           }
+          if (enquiryRef && window.EnquiryInsight) window.EnquiryInsight.noteSent(enquiryRef);
           enquiryForm.reset();
           // Restore fixed hidden fields after reset.
           const keyField = enquiryForm.querySelector('[name="access_key"]');
@@ -3272,7 +3293,7 @@
           const fromField = enquiryForm.querySelector('[name="from_name"]');
           if (fromField) fromField.value = 'Eyebyte Website Enquiry';
           if (enquiryStatus) {
-            enquiryStatus.textContent = 'Message sent. Thanks for getting in touch — Eyebyte will be in touch soon.';
+            enquiryStatus.textContent = 'Message sent. Thanks for getting in touch — Eyebyte will be in touch soon.' + (enquiryRef ? ` Your reference is ${enquiryRef}.` : '');
             enquiryStatus.dataset.state = 'success';
           }
         } catch (error) {
