@@ -76,7 +76,7 @@ html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webk
 .ch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}#wd input[type=number]{width:62px;background:#120d09;color:var(--cream);border:1px solid var(--ln);border-radius:5px;padding:2px 4px}#wd small{color:var(--mut);font-size:11px;display:block}
 textarea{width:100%;background:#120d09;color:var(--cream);border:1px solid var(--ln);border-radius:7px;padding:6px;font:11px/1.3 ui-monospace,Menlo,monospace;resize:vertical}
 @media(max-width:720px){body{flex-direction:column-reverse}#side{width:100%;height:42%;border-right:0;border-top:1px solid var(--ln)}#hint{font-size:0}#hint::after{font-size:10px}}
-#hint::after{content:"v1.065";display:block;margin-top:3px;color:#d9a441;font-weight:600;letter-spacing:.06em;opacity:.8}#shp{padding:9px}#shp.show{display:block}#shp .shh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}#shp .shh b{font-size:10px;letter-spacing:.14em;color:var(--gold)}#shp .shh small{font-size:10px;color:var(--mut)}#shp .shc{display:flex;gap:5px}#shp textarea{flex:1;min-width:0;height:30px;resize:none;overflow:hidden;white-space:nowrap;font:11px ui-monospace,Menlo,monospace;padding:7px 8px}#shp .shg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-top:5px}#shp .shg button,#shp .shc button{padding:6px 4px;font-size:12px;white-space:nowrap}#exr button{border-color:#6b4a1a}body.fs #side,body.fs #tb,body.fs #hint,body.fs #st,body.fs #wd,body.fs #dm,body.fs #shp,body.fs #toast,body.fs .logo,body.fs #cvw{display:none!important}body.fs #stage{position:fixed;inset:0}
+#hint::after{content:"v1.066";display:block;margin-top:3px;color:#d9a441;font-weight:600;letter-spacing:.06em;opacity:.8}#shp{padding:9px}#shp.show{display:block}#shp .shh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}#shp .shh b{font-size:10px;letter-spacing:.14em;color:var(--gold)}#shp .shh small{font-size:10px;color:var(--mut)}#shp .shc{display:flex;gap:5px}#shp textarea{flex:1;min-width:0;height:30px;resize:none;overflow:hidden;white-space:nowrap;font:11px ui-monospace,Menlo,monospace;padding:7px 8px}#shp .shg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-top:5px}#shp .shg button,#shp .shc button{padding:6px 4px;font-size:12px;white-space:nowrap}#exr button{border-color:#6b4a1a}body.fs #side,body.fs #tb,body.fs #hint,body.fs #st,body.fs #wd,body.fs #dm,body.fs #shp,body.fs #toast,body.fs .logo,body.fs #cvw{display:none!important}body.fs #stage{position:fixed;inset:0}
 /* floating Wiring and Share windows: drag them by the title bar */
 .wgrip{display:inline-block;width:10px;height:14px;margin-right:8px;vertical-align:-2px;opacity:.5;background-image:radial-gradient(currentColor 1.1px,transparent 1.4px);background-size:5px 5px}
 .wtabs{flex-wrap:nowrap!important;gap:4px!important;overflow-x:auto;margin:0 0 10px;padding-bottom:1px;scrollbar-width:none}
@@ -1010,9 +1010,10 @@ body.view #shp.sx .sx-2{grid-template-columns:1fr}
    v1.062: Ctrl+click selects several screens, dragging moves them all, Shift+drag copies the selection, paste keeps the group's layout.
    v1.063: View opens the stand-alone viewer page (eyebyte.tv/viewer.html#code, screensmith.com.au/view/#code); its address is a viewer-only link to send to a client. Copy link in the viewer and the Spec PDF use it too, and old #view= builder links go there.
    v1.064: the Wiring window is renamed Info; it is the same size as the left panel, docked on the right, always on top; the toolbar, hints and Share window move aside while it is open.
-   v1.065: Info and Share float again (drag the title bar) and both resize from the bottom-right corner; Info stays on top of Share. */
+   v1.065: Info and Share float again (drag the title bar) and both resize from the bottom-right corner; Info stays on top of Share.
+   v1.066: Info can float anywhere on screen, including over the left menu, and stays on top of everything. */
 (function(){
-window.SBVER='v1.065';const B=window.SBBRAND={"n": "Eyebyte", "slug": "eyebyte", "tag": "EB", "url": "eyebyte.tv", "logo": ".logo img", "word": "", "band": [12, 9, 7], "bandInk": [243, 223, 174], "bandMut": [160, 140, 108], "accent": [180, 82, 30], "ink": [24, 19, 14]};
+window.SBVER='v1.066';const B=window.SBBRAND={"n": "Eyebyte", "slug": "eyebyte", "tag": "EB", "url": "eyebyte.tv", "logo": ".logo img", "word": "", "band": [12, 9, 7], "bandInk": [243, 223, 174], "bandMut": [160, 140, 108], "accent": [180, 82, 30], "ink": [24, 19, 14]};
 const lat=s=>{const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u};
 const durl=u=>lat(atob(u.slice(u.indexOf(',')+1)));
 const pngOf=cv=>new Promise((ok,no)=>cv.toBlob(b=>b?b.arrayBuffer().then(a=>ok(new Uint8Array(a)),no):no(new Error('the image is too large for this browser')),'image/png'));
@@ -1237,6 +1238,8 @@ body.infoopen #shp:not([style*="left"]){right:calc(var(--iw) + 22px)!important}
 </style><script>
 (function(){const wd=document.getElementById('wd'),side=document.getElementById('side');if(!wd||!side)return;
  const mq=matchMedia('(max-width:720px)');let busy=false;
+ // v1.066: Info lives at page level, so it can float anywhere on screen, over the left menu too
+ if(wd.parentNode!==document.body)document.body.appendChild(wd);
  function px(v){return Math.round(v)+'px'}
  function place(){if(busy)return;busy=true;try{
   if(!wd.classList.contains('show')){document.body.classList.remove('infoopen');return}
