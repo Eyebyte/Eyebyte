@@ -41,6 +41,16 @@ header h1 span{color:var(--rust)}
 <div><b>Words matter</b>Group Hug is a <i>social collage</i>. Never call it a social wall, on camera or in captions.</div>
 </div>
 </div></header>
+<style>
+#crew{padding-top:22px;padding-bottom:6px}
+#crew h2{font-size:clamp(26px,4vw,34px);margin-bottom:10px}
+.crewg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.cm{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--rust);border-radius:10px;padding:10px 12px}
+.cm b{font-family:"Barlow Condensed",Impact,sans-serif;font-size:22px;text-transform:uppercase;display:block;line-height:1.1}
+.cm .rl{display:block;color:var(--rust);font-weight:700;font-size:13px;margin:2px 0 4px}
+.cm p{margin:0;font-size:14px;color:var(--dim)}
+</style>
+<section id="crew" class="w"><h2>Crew and roles</h2><div class="crewg"><div class="cm"><b>Mikey</b><span class="rl">Director</span><p>Calls every shot and approves every look. On screen in the Eyebyte hero loop. Hosts the First Light presentation. Helps on builds when camera doesn&#x27;t need him.</p></div><div class="cm"><b>Mackenzie</b><span class="rl">Technical director · build co-lead · driver</span><p>Co-leads every build. Owns plans, power, data and the VX2000 Pro. Seam and calibration check before every hero shot. Signs off the water-test circuit. Screen Builder software shots. First Light: on the desk running Group Hug and presentation playback.</p></div><div class="cm"><b>Harley</b><span class="rl">LED tech · build co-lead · general</span><p>Co-leads every build and runs the floor. Hands on camera for the module swap and torture tests. Haze for every look. First Light: filming-notice signs, QR stands and the door.</p></div><div class="cm"><b>Kite</b><span class="rl">LED tech · driver</span><p>Builds all three: flybars, frames, stacking, data. Rigging hands for the social posts. Second driver.</p></div><div class="cm"><b>George</b><span class="rl">LED tech · content · troubleshooting · photos</span><p>Runs Resolume, the engines and every content change. First call on technical faults. Shoots the stills: Tripo cabinet photos, cases, portraits, T-shirts, builds. Sets Monday&#x27;s timelapses. First Light photographer.</p></div><div class="cm"><b>Mark</b><span class="rl">LED tech · camera assistant on call</span><p>Builds by default; James calls him over when he needs a hand. Backs up every card twice at each break and writes clip numbers into shot notes. B-cam on the presentation.</p></div><div class="cm"><b>James</b><span class="rl">Cinematographer</span><p>Shoots everything: every video shot on this list, plus the timelapses from Tuesday. Calls Mark when needed. A-cam on the presentation.</p></div></div></section>
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -309,7 +319,7 @@ for(const g of L){
  html+=`<section class="grp" id="${g.id}"><div class="gh"><h2>${esc(g.title)}</h2><span class="c">${esc(g.sub)}</span></div><div class="plain" data-slot><ul class="tasks" data-g="${g.id}">${g.items.map((t,i)=>task(g.id+'-'+i,t)).join('')}</ul>${addBox(g.id)}</div></section>`;
 }
 const app=document.getElementById('app');app.innerHTML=html;
-document.getElementById('jump').innerHTML=[...S,...L].map(g=>`<a href="#${g.id}">${esc(g.title.split(':')[0])}</a>`).join('');
+document.getElementById('jump').innerHTML='<a href="#crew">Crew</a>'+[...S,...L].map(g=>`<a href="#${g.id}">${esc(g.title.split(':')[0])}</a>`).join('');
 
 const API='https://firstlight.grouphug.workers.dev/api/shots';
 const LS='fl-shots';
